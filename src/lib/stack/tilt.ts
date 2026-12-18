@@ -1,6 +1,6 @@
 import { $ } from '../dom.ts';
 import type { GetPlate, Overview } from './types.ts';
-import { reduce, parallax } from './motion.ts';
+import { reduce } from './motion.ts';
 
 export function enableTilt(
   stage: HTMLElement,
@@ -25,7 +25,6 @@ export function enableTilt(
         '--pose',
         'perspective(var(--perspective)) rotateX(' + x + 'rad) rotateY(' + y + 'rad)',
       );
-    parallax(x, y);
     getPlate()?.rotate(x, y);
   }
   function update(time: number) {

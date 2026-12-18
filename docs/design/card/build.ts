@@ -24,7 +24,8 @@ const css =
     read(board + 'system.css')
       .replace(/@import "([^"]+)";/g, (_, file) => read(board + file))
       .replace(/^@font-face.*(?:space-grotesk|source-serif-4).*$/gm, '') +
-    read('../../../src/styles/card.css')
+    read('../../../src/styles/card.css') +
+    read('../../../src/components/GradientASCII.css')
   ).replace(/url\(([^)]+\.(?:woff2|webp))\)/g, (_, name) => {
     const mime = name.endsWith('webp') ? 'image/webp' : 'font/woff2';
     const base = name.startsWith('assets/') ? board : '../../../src/styles/';
@@ -53,9 +54,12 @@ const compiled = await build({
 });
 const licenses = fonts
   .map((f) => read(board + 'assets/' + f + '.LICENSE'))
-  .concat(readFileSync(new URL('../LICENSE', import.meta.resolve('three')), 'utf8'));
+  .concat(readFileSync(new URL('../LICENSE', import.meta.resolve('three')), 'utf8'))
+  .concat(read('../../../public/react-bits-license.txt'));
 const pieces: Record<string, string> = {
   symbols,
+  projectLinks: read('../../../src/components/ProjectLinks.astro'),
+  draftGrid: read('../../../src/components/DraftGrid.astro'),
   theme,
   css,
   script: compiled.outputFiles[0].text.replaceAll('</script', '<\\/script'),

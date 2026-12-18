@@ -1,23 +1,7 @@
 import { $ } from '../dom.ts';
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = $('.stage');
-const field = $<SVGSVGElement>('.field');
 const ease = 'cubic-bezier(.18,.76,.24,1)';
-
-// Thin contours follow two opposing curves, like the edge of a flexible sheet.
-for (let i = 0; i < 35; i++) {
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  const a = i * 6;
-  path.setAttribute(
-    'd',
-    `M-90 ${176 + a * 2} C180 ${760 - a},310 ${780 + a},680 ${486 + a}
-    S1230 ${-100 + a},1530 ${340 + a * 1.8}`,
-  );
-  field.append(path);
-}
-export function parallax(x: number, y: number) {
-  field.style.transform = `translate3d(${-y * 70}px,${x * 48}px,0)`;
-}
 
 export function preload(renderer?: Promise<unknown>) {
   const loader = $('.loading');

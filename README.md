@@ -30,3 +30,7 @@ The TypeScript study builders regenerate the two standalone HTML files. Playwrig
 - Add memories as Markdown files in [content](content/) with one heading and an introductory paragraph. Assign a stable card code, label and illustration in [memories.ts](src/lib/memories.ts). Only trusted project content belongs here. The build checks local Markdown links.
 - Change the palette in [tokens.css](src/styles/tokens.css). The page, board and physical study share these values. [DESIGN.md](DESIGN.md) explains their use.
 - See the [project journal](docs/README.md) for discovery notes and decisions, including [the Astro architecture](docs/decisions/0006-astro-and-base-ui.md) and [the Blender workflow](docs/design/card/README.md).
+
+## Background
+
+The site and standalone study share [Gradient ASCII](src/lib/gradient-ascii.ts), adapted from the [React Bits TypeScript and CSS component](https://reactbits.dev/backgrounds/gradient-ascii) by David Haz. See the [included license](public/react-bits-license.txt). Adjust the palette and motion in `settingsForTheme` and the edge fade in [GradientASCII.css](src/components/GradientASCII.css).

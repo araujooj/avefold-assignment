@@ -31,7 +31,7 @@ test('the static pages keep local and external Markdown links distinct', async (
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gabriel Araujo Rudy');
   await expect(page.locator('header')).not.toContainText('Memex');
-  await expect(page.locator('header a')).toHaveAccessibleName('Profile');
+  await expect(page.locator('header .brand')).toHaveAccessibleName('Profile');
   await expect(page.locator('.skills a')).toHaveCount(3);
   await page.getByRole('link', { name: /local-first/i }).click();
   await expect(page).toHaveURL(/\/niv\/$/);
@@ -41,6 +41,95 @@ test('the static pages keep local and external Markdown links distinct', async (
   );
   await expect(page.locator('#home')).toBeVisible();
   await page.close();
+});
+
+test('project and contact shortcuts work across themes and viewport sizes', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 850 });
+  await page.goto('/');
+  const repo = page.getByRole('link', { name: /project on GitHub/ });
+  await expect(repo).toHaveAttribute('href', 'https://github.com/araujooj/avefold-assignment');
+  await expect(repo).toHaveAttribute('target', '_blank');
+  const contact = page.getByRole('link', { name: 'Contact now' });
+  const label = contact.getByText('Contact now');
+  await expect(contact).toHaveAttribute('href', 'mailto:gabrielrudy575@gmail.com');
+  await expect(contact).toHaveCSS('background-color', 'rgb(24, 61, 225)');
+  await expect(contact).toHaveCSS('position', 'fixed');
+  await expect(label).toHaveCSS('opacity', '0');
+  const closed = (await contact.boundingBox())!;
+  expect(closed.width).toEqual(closed.height);
+  expect(850 - closed.y - closed.height).toBe(87);
+  await contact.hover();
+  await expect(label).toHaveCSS('opacity', '1');
+  const open = (await contact.boundingBox())!;
+  expect(open.x).toBeLessThan(closed.x);
+  expect(open.x + open.width).toBeCloseTo(closed.x + closed.width);
+  await page.getByRole('radio', { name: 'Dark' }).click();
+  await expect(contact).toHaveCSS('background-color', 'rgb(227, 252, 84)');
+  await expect(label).toHaveCSS('opacity', '0');
+  await repo.focus();
+  await page.keyboard.press('Tab');
+  await expect(contact).toBeFocused();
+  await expect(label).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Tab');
+  await expect(label).toHaveCSS('opacity', '0');
+  await page.setViewportSize({ width: 320, height: 568 });
+  const mobile = (await contact.boundingBox())!;
+  expect(mobile.width).toBe(44);
+  expect(mobile.x + mobile.width).toBeCloseTo(320 * 0.96, 1);
+  expect(568 - mobile.y - mobile.height).toBe(16);
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await expect(contact).toBeInViewport({ ratio: 1 });
+  expect((await contact.boundingBox())!.y).toBe(mobile.y);
+  const city = (await page.locator('footer span:last-child').boundingBox())!;
+  expect(city.x + city.width).toBeLessThan(mobile.x);
+});
+
+test('ASCII background updates in place and stays still with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('.loading').waitFor({ state: 'detached' });
+  const canvas = page.locator('.gradient-ascii-canvas');
+  await expect(canvas).toHaveAttribute('data-ready', 'true');
+  await expect(canvas).toHaveCSS('pointer-events', 'none');
+  const original = await canvas.elementHandle();
+  const sample = () => page.screenshot({ clip: { x: 8, y: 440, width: 150, height: 150 } });
+  const light = await sample();
+  await page.mouse.move(80, 510);
+  expect((await sample()).equals(light)).toBe(true);
+  await page.getByRole('radio', { name: 'Dark' }).click();
+  await expect.poll(async () => (await sample()).equals(light)).toBe(false);
+  await page.getByRole('radio', { name: 'Light' }).click();
+  await expect.poll(async () => (await sample()).equals(light)).toBe(true);
+  await read(page, 'Local-first');
+  expect(
+    await original!.evaluate((node) => node === document.querySelector('.gradient-ascii-canvas')),
+  ).toBe(true);
+});
+
+test('the grid and ASCII horizon stay at opposite ends of a longer page', async ({ page }) => {
+  await page.goto('/');
+  const field = page.locator('.gradient-ascii-container');
+  const grid = page.locator('.draft-grid');
+  await expect(grid).toHaveCSS('pointer-events', 'none');
+  await expect(field).toBeInViewport();
+  // Simulate another section without adding placeholder content to the portfolio.
+  await page.locator('footer').evaluate((footer) => {
+    const section = document.createElement('section');
+    section.style.minHeight = '150vh';
+    footer.before(section);
+  });
+  for (const width of [1280, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(field).not.toBeInViewport();
+    await expect(grid).toBeInViewport();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect(grid).not.toBeInViewport();
+    await expect(field).toBeInViewport({ ratio: 0.99 });
+    const background = (await field.boundingBox())!;
+    const footer = (await page.locator('footer').boundingBox())!;
+    expect(Math.abs(background.y + background.height - footer.y - footer.height)).toBeLessThan(1);
+  }
 });
 
 test('profile keeps one accessible skill row and adapts the theme labels to screen width', async ({
@@ -224,7 +313,7 @@ test('the same 3D stack returns a selected memory to the front', async ({ page }
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
   await expect(page.locator('.stage.rendered')).toBeVisible();
-  const canvas = await page.locator('canvas').elementHandle();
+  const canvas = await page.locator('.stage canvas').elementHandle();
   await read(page, 'Domain-driven');
   await read(page, 'built Niv');
   await expect(page.locator('#trail .count')).toHaveText('03');
@@ -240,7 +329,9 @@ test('the same 3D stack returns a selected memory to the front', async ({ page }
   await expect(page.locator('.preview h2')).toContainText('reasoning');
   await page.mouse.click(x + width / 2, y + height * 0.43);
   await expect(page.locator('#spread')).toBeVisible();
-  expect(await canvas!.evaluate((node) => node === document.querySelector('canvas'))).toBe(true);
+  expect(await canvas!.evaluate((node) => node === document.querySelector('.stage canvas'))).toBe(
+    true,
+  );
   await checkTrail(page, ['Profile', 'Niv', 'VectorVest']);
   await page.keyboard.press('Escape');
   await expect(page.locator('#location')).toHaveText('Memory 03');
@@ -350,6 +441,7 @@ test('small touch screens can promote a card without WebGL', async ({ browser })
     });
   });
   await page.goto('/');
+  await expect(page.locator('.gradient-ascii-canvas')).not.toHaveAttribute('data-ready', 'true');
   await read(page, '3D web');
   await page.locator('#spread').tap();
   await page.locator('#fallback button').first().tap();

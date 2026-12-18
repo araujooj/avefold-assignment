@@ -1,0 +1,27 @@
+.gradient-ascii-container {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(64svh, 760px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .62;
+  mask-image: linear-gradient(to bottom, transparent, #000 50%, #000 calc(100% - 100px), transparent calc(100% - 22px));
+  transition: opacity 450ms ease;
+}
+
+.gradient-ascii-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-browse] .gradient-ascii-container {
+  opacity: .3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-ascii-container { transition: none }
+}

@@ -1,4 +1,3 @@
-import { $ } from '../dom.ts';
 import type { Sheet } from './types.ts';
 // Artwork for the reverse of each sheet. The reading face stays live HTML.
 export function createPrints(refresh: () => void) {
@@ -17,7 +16,6 @@ export function createPrints(refresh: () => void) {
     weave = asset('--weave'),
     head = asset('--portrait');
   document.fonts.ready.then(refresh);
-  const circuit = $<SVGPathElement>('#circuit path').getAttribute('d') ?? '';
 
   return function print(card: Sheet, dark: boolean, portrait: boolean) {
     const canvas = document.createElement('canvas');
@@ -81,14 +79,6 @@ export function createPrints(refresh: () => void) {
     c.font = '600 80px "Chakra Petch"';
     const words = card.name === 'Connected writing' ? ['Connected', 'writing'] : [card.name];
     words.forEach((line, i) => c.fillText(line, x, titleY + i * 76, w - left - x));
-    c.save();
-    c.translate(portrait ? 0 : x, portrait ? 141 : 107);
-    c.scale((portrait ? w : w - x) / 400, 1.2);
-    c.strokeStyle = dark ? '#9feaff' : '#183de1';
-    c.lineWidth = 2;
-    c.globalAlpha = dark ? 0.94 : 0.35;
-    c.stroke(new Path2D(circuit));
-    c.restore();
     return canvas;
   };
 }

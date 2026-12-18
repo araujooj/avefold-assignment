@@ -1,3 +1,4 @@
+import { mountGradientASCII } from '../../../src/lib/gradient-ascii.ts';
 import { mountSkillRail } from '../../../src/lib/skill-rail.ts';
 import { $ } from '../../../src/lib/dom.ts';
 import type { Plate } from '../../../src/lib/stack/types.ts';
@@ -178,6 +179,6 @@ $('.themes').onchange = (e) => {
   if (e.target instanceof HTMLInputElement) theme(e.target.value);
 };
 theme(root.dataset.theme ?? 'light');
-finishLoading();
+finishLoading().then(() => mountGradientASCII($<HTMLCanvasElement>('.gradient-ascii-canvas')));
 
 enableTilt(stage, overview, () => plate, showStack);

@@ -70,6 +70,18 @@ The dark images use separate SVG filters. Study 01 maps the density of the blue 
 | Project note | Dark title and cobalt disclosure mark | Light title and ice-blue disclosure mark | Native disclosure opens inline. The plus changes to a minus. |
 | Swatch | Day palette | Night palette | Copies the currently displayed hex code and announces the result. |
 
+### Drafting grid
+
+At the top of the page, a [32px grid](src/components/DraftGrid.astro) with registration marks every 128px fades into the paper behind the card. It uses the theme accent and scrolls away with the header.
+
+### Project and contact links
+
+Keep [GitHub and email](src/components/ProjectLinks.astro) available on every memory. The round email button stays fixed in the lower-right corner. On narrow screens the footer leaves space for it beside the location. Use cobalt on paper and lime on navy. Hover or keyboard focus reveals “Contact now” to the left of the envelope. A single tap opens the visitor’s email app.
+
+### Gradient ASCII
+
+The [React Bits horizon](https://reactbits.dev/backgrounds/gradient-ascii) uses the same Plex face as the card metadata. In light mode, cobalt glyphs fade into the paper. Dark mode uses blue light with lime at the edges. The field sits at the bottom of the document and scrolls into view with the footer. It fades behind the footer and dims while the stack is open. The renderer caps its resolution at 1.8 million pixels and its animation at about 30 fps. Reduced motion keeps the field still. A printed dot grid covers first paint and browsers without WebGL.
+
 ### Mobile profile
 
 At 760px and below, the theme controls show the sun and moon icons with 44px touch targets. Keep their Light and Dark labels available to screen readers.
@@ -80,7 +92,7 @@ In the open 3D stack, each horizontal drag moves the sheets with the finger. The
 
 ### Motion and access
 
-Use 180 ms for control feedback. Reveal the circuit layer over about 450 ms. Keep text still during material changes. Honor reduced motion with an immediate state change. Preserve an explicit focus outline and native keyboard behavior. Keep the reading surface and all controls usable independently of the future 3D renderer.
+Use 180 ms for control feedback. Keep the printed traces beside the memory trail and leave the artwork clear on both sides of the card. Keep text still during material changes. Honor reduced motion with an immediate state change. Preserve an explicit focus outline and native keyboard behavior. Keep the reading surface and all controls usable independently of the 3D renderer.
 
 ## Working files
 
