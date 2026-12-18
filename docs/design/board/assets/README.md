@@ -1,0 +1,14 @@
+# Board assets
+
+[studies.webp](studies.webp) is original artwork generated with the built-in OpenAI image generation tool. The board uses CSS to display its four quadrants. The original output was converted to WebP at quality 94 for offline distribution.
+
+The local Latin fonts come from Fontsource. [Geist](geist.LICENSE) and [IBM Plex Mono](plex.LICENSE) include their original licenses.
+
+## Generation prompt
+
+Generate an original high-end photographic reference contact sheet for a retrofuturistic industrial design studio, perfectly SQUARE image, EXACTLY FOUR DISTINCT SQUARE IMAGES arranged in a strict uniform 2 by 2 grid, all identical size. Images touch edge to edge, no gutters, no border, no text or typography anywhere. Intended to be separated into four individual editorial prints.
+TOP LEFT square: A striking monumental cobalt-blue finely stippled and screen-printed halftone classical bald androgynous adult human head and neck facing RIGHT, in almost full profile slightly lifted gaze, centered, whole head, slightly translucent sculptural 3D scan, extremely detailed blue halftone dither dots and faint scan lines on warm cream paper. Ethereal early 2000s digital transhumanist graphic, exquisite Roman sculpture facial planes, elegant long neck runs off bottom, head fills most of frame with clear paper margin around skull and nose. No hair, no text, no UI, no metal, no other items.
+TOP RIGHT square: a tactile, ultra photoreal raking-light extreme closeup of several stacked ivory off-white archival tabbed paper index cards with die-cut rounded corners, fibrous deckled edges, tiny indigo printed registration crosses, parallel indigo ruled lines and tiny punched circular holes. A strong diagonal composition filling the frame, beautiful soft warm long shadows, subtle print craft, no text.
+BOTTOM LEFT square: photorealistic extreme macro studio image of a layered flexible translucent deep cobalt ultramarine blue PET circuit film twisting and folding in space; abundant parallel, fine luminous ice-blue printed circuit traces, round pads, microscopic connections and intricate beautiful electronic details bend along with the smooth flowing plastic film. Dramatic, electric blue edge lighting on almost black navy. Exquisite precision and depth.
+BOTTOM RIGHT square: a rare Y2K album art image, surreal expansive RGB ultramarine blue sky and towering luminous white cumulus clouds above a mirror-flat cobalt ocean, a single large fine white 3D wireframe sphere hovering in the exact center against the blue sky, its reflection on the water. Stunning atmospheric dreamy light, analogue print grain. No other objects.
+Every panel is an independent finished artwork. Maintain exact vertical and horizontal seams at 50 percent. No numbers, no typography, no mockup layout, no panels inside panels.

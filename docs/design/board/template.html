@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memex — Visual reference board</title>
+<link rel="icon" href="data:,">
+<script>try{if(localStorage.getItem('memex-board-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<!-- styles -->
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <filter id="blueprint" color-interpolation-filters="sRGB">
+    <feColorMatrix values="-.82 0 0 0 .75  -1 0 0 0 1  -1.45 0 0 0 1.59  0 0 0 1 0"/>
+  </filter>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.2A9.4 9.4 0 0 1 9.8 3a9.3 9.3 0 1 0 11.2 11.2Z"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="layers" viewBox="0 0 46 38"><path fill="currentColor" d="M0 11 26 0h20L20 11zM0 19 26 8h20L20 19zM0 27 26 16h20L20 27zM0 35 26 24h20L20 35z"/></symbol>
+  <symbol id="circuit" viewBox="0 0 400 400">
+   <g fill="none" stroke="currentColor" stroke-width="1.25">
+    <path d="M0 287h69l38 38h82l46 46h165M0 295h64l38 38h82l46 46h170M0 303h60l38 38h81l46 46h175M0 311h56l38 38h36M0 319h52l38 38h54M0 327h48l38 38h36M0 156h26l18 18v64l42 42h60l26 26h84M0 164h22l14 14v64l46 46h60l26 26h47M400 288h-67l-68 68h-24M400 296h-63l-68 68h-20M400 304h-59l-53 53M400 312h-55l-39 39M400 320h-51l-24 24M400 328h-47l-13 13"/>
+    <circle cx="130" cy="349" r="3"/><circle cx="144" cy="357" r="3"/><circle cx="122" cy="365" r="3"/><circle cx="256" cy="306" r="3"/><circle cx="215" cy="314" r="3"/><circle cx="241" cy="356" r="3"/><circle cx="249" cy="364" r="3"/><circle cx="288" cy="357" r="3"/><circle cx="306" cy="351" r="3"/><circle cx="325" cy="344" r="3"/><circle cx="340" cy="341" r="3"/>
+   </g>
+  </symbol>
+</svg>
+<header><div class="wrap bar">
+  <a class="brand" href="#references"><svg aria-hidden="true" viewBox="0 0 46 38"><use href="#layers"/></svg>Memex</a>
+  <nav aria-label="Board sections"><a href="#references" aria-current="location">References</a><a href="#foundations">Foundations</a><a href="#components">Components</a></nav>
+  <div class="themes" role="radiogroup" aria-label="Appearance">
+    <label><input type="radio" name="theme" value="light" checked><svg class="icon" aria-hidden="true"><use href="#sun"/></svg>Light</label>
+    <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg>Dark</label>
+  </div>
+</div></header>
+<main class="wrap">
+  <section id="references" aria-labelledby="title">
+    <div class="intro">
+      <div><div class="meta eyebrow"><span class="dots" aria-hidden="true"></span>Memex design system <span>/</span> v.01</div>
+        <h1 id="title">Reference board<span>.</span></h1></div>
+      <div class="serial meta" aria-hidden="true"><div class="barcode"></div><span>MX – 001</span><span>REV 01</span></div>
+    </div>
+    <div class="gallery" aria-label="Four visual references"></div>
+    <div class="legend"><span class="meta"><span class="cross" aria-hidden="true"></span> Material studies</span><span class="guide"></span><span class="meta">01 — 04</span></div>
+  </section>
+  <section id="foundations" aria-label="Foundations">
+    <div class="section-head"><h2>Color system</h2><span class="hint"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Click a swatch to copy</span></div>
+    <div class="swatches"></div>
+    <div class="section-head"><h2>Typography</h2><span class="meta aside">02 typefaces</span></div>
+    <div class="specimens">
+      <article><div class="row meta"><span>Geist</span><span>Display / Body</span></div>
+        <p class="display">Gabriel Araujo Rudy</p>
+        <p class="body-sample">I write software the way I take notes. I connect ideas and keep a record of why decisions were made.</p>
+      </article>
+      <article><div class="row meta"><span>IBM Plex Mono</span><span>Labels / Data</span></div>
+        <p class="digits">Aa 0123456789</p>
+        <p class="meta serial-sample">MX–03 &nbsp; / &nbsp; Local-first software<br>Curitiba, Brazil &nbsp; • &nbsp; UTC−03</p>
+      </article>
+    </div>
+  </section>
+  <section id="components" aria-labelledby="components-title">
+    <div class="section-head"><h2 id="components-title">Components</h2><span class="meta aside" id="mode"></span></div>
+    <div class="specimens demos">
+      <article>
+        <div class="row meta"><span>Actions</span><span>01</span></div>
+        <div class="demo-area"><button class="action primary" id="open-study">View study<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button class="action" id="toggle"></button></div>
+      </article>
+      <article>
+        <div class="row meta"><span>Skill selector</span><span>02</span></div>
+        <div class="demo-area" id="skills" role="group" aria-label="Choose a skill"></div>
+        <p id="skill-summary" class="sample" aria-live="polite"></p>
+      </article>
+      <article>
+        <div class="row meta"><span>Memory trail</span><span>03</span></div>
+        <div class="demo-area"><div class="trail" role="group" aria-label="Sample trail"></div></div>
+        <p class="sample" id="trail-summary" aria-live="polite"></p>
+      </article>
+      <article>
+        <div class="row meta"><span>Project note</span><span>04</span></div>
+        <details><summary>Why I rebuilt Niv around a folder<span aria-hidden="true"></span></summary>
+          <p class="sample">Moving years of notes into my own web app was painful. I rebuilt Niv so I could open the folder where my Markdown files already lived.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+  <footer><span class="meta">Memex &nbsp; / &nbsp; Gabriel Araujo Rudy</span><a href="#references">Back to top ↑</a></footer>
+</main>
+<dialog aria-labelledby="study-title">
+  <div class="dialog-inner"><div class="full-art"></div>
+    <div class="detail"><div class="row"><span class="meta" id="study-id"></span><button aria-label="Close study" class="icon-btn" id="close" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></div>
+      <div aria-live="polite"><h2 id="study-title"></h2><p id="study-description"></p><p id="study-usage"></p></div>
+      <div class="row pager"><button class="icon-btn" id="prev" aria-label="Previous study"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button class="action" id="next">Next study<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+    </div>
+  </div>
+</dialog>
+<div role="status" id="notice" class="meta"></div>
+<!-- scripts -->
+<!-- licenses -->
+</body></html>
