@@ -1,0 +1,31 @@
+@import "tailwindcss" source("../");
+@import "./tokens.css" layer(base);
+@import "./base.css" layer(base);
+@import "./card.css" layer(components);
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-sheet: var(--sheet);
+  --color-muted: var(--secondary);
+  --color-accent: var(--accent);
+  --color-rule: var(--rule);
+  --color-track: var(--track);
+  --font-display: var(--display);
+  --font-mono: var(--mono);
+}
+
+:root { --weave: url(./weave.svg) }
+@media (max-width: 360px) {
+  footer.meta { gap: 8px; font-size: 8px; white-space: nowrap }
+}
+.note #content a { text-decoration: underline }
+.loading { visibility: hidden; animation: none }
+html[data-loading] .loading { animation: show-loader 0s .16s forwards }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

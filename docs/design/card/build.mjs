@@ -14,8 +14,9 @@ const orbits = Array.from({length:36},(_,i)=>
   `<ellipse rx="166" ry="63" transform="rotate(${i*5}) translate(12 0)"/>`).join('');
 const weave = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 400"><g stroke="#183de1" stroke-width="1.2" fill="none">${orbits}</g><circle r="17" fill="#183de1"/></svg>`;
 const css = ':root{--weave:url("data:image/svg+xml,'+encodeURIComponent(weave)+'")}' +
-  (read(board+'system.css').replace(/^@font-face.*(?:space-grotesk|source-serif-4).*$/gm,'')
-  +read('card.css')).replace(/url\(assets\/([^)]+)\)/g, (_,name) => {
+  (read(board+'system.css').replace(/@import "([^"]+)";/g,(_,file)=>read(board+file))
+    .replace(/^@font-face.*(?:space-grotesk|source-serif-4).*$/gm,'')
+  +read('../../../src/styles/card.css').replace('../../docs/design/board/assets/', 'assets/')).replace(/url\(assets\/([^)]+)\)/g, (_,name) => {
     const mime = name.endsWith('webp')?'image/webp':'font/woff2';
     return 'url(data:'+mime+';base64,'+readFileSync(file(board+'assets/'+name)).toString('base64')+')';
   });
@@ -34,6 +35,7 @@ const profile = {
 };
 const compiled = await build({
   absWorkingDir:file('.').pathname,
+  nodePaths:[file('node_modules').pathname],
   entryPoints:['interaction.js'],bundle:true,write:false,minify:true,target:'es2022',
   define:{NOTES:JSON.stringify(notes),PROFILE:JSON.stringify(profile)}
 });

@@ -21,7 +21,7 @@ The [reel study](docs/design/reel-study.md) explains the timing references. The 
 
 ## Semantic colors
 
-The source of truth is [system.css](docs/design/board/system.css). Set `data-theme` on the document root. Components read the same custom properties in both modes. The first visit opens in light mode to establish the printed surface. The board remembers an explicit choice locally when storage is available.
+The board, study and Astro site share [tokens.css](src/styles/tokens.css). Set `data-theme` on the document root. Components read the same custom properties in both modes. The first visit opens in light mode to establish the printed surface. The board remembers an explicit choice locally when storage is available.
 
 | CSS property | Light | Dark | Use |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ The dark images use separate SVG filters. Study 01 maps the density of the blue 
 - **Geist** stays on the wordmark and interface controls during comparisons. Set body text at 16 px with 1.5–1.65 line height. Aim for 44 characters per line inside a note.
 - **IBM Plex Mono** at weight 500 identifies study numbers, dates and technical labels. Use uppercase sparingly at 11–12 px with extra tracking. Keep sentences in mixed case.
 - Work in multiples of 4 px. Use 8 px between related controls, 12 px between images, 16 px around labels and 24–32 px inside larger specimens. Corners are nearly square, with a 3 px radius for most controls.
-- The board uses a three-column gallery above 800 px and a two-by-two gallery below it. The specimen grid becomes one column on small screens. The finished card will need its own layout tests.
+- The board uses a three-column gallery above 800 px and a two-by-two gallery below it. The specimen grid becomes one column on small screens. The card stacks its content at 760 px and below.
 
 ## Component behavior
 
@@ -75,6 +75,8 @@ The dark images use separate SVG filters. Study 01 maps the density of the blue 
 Use 180 ms for control feedback. Reveal the circuit layer over about 450 ms. Keep text still during material changes. Honor reduced motion with an immediate state change. Preserve an explicit focus outline and native keyboard behavior. Keep the reading surface and all controls usable independently of the future 3D renderer.
 
 ## Working files
+
+The Astro site uses [Tailwind theme mappings](src/styles/global.css) and [card styles](src/styles/card.css). Its [theme picker](src/components/ThemePicker.tsx) and [memory trail](src/components/Trail.tsx) use Base UI.
 
 Edit [component styles](docs/design/board/system.css), [board layout](docs/design/board/board.css), [markup](docs/design/board/template.html) and [example interactions](docs/design/board/board.js). The browser artifact includes all five font families, their licenses and [the reference artwork](docs/design/board/assets/studies.webp).
 

@@ -1,0 +1,32 @@
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <!-- Map the printed dots and the lighter paper fibers separately to preserve their midtones. -->
+  <filter id="blueprint" color-interpolation-filters="sRGB">
+    <feColorMatrix values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="1 .8 .49 .17 .055 .015 .01"/>
+      <feFuncG type="table" tableValues="1 .96 .73 .38 .16 .055 .02"/>
+      <feFuncB type="table" tableValues="1 1 1 .91 .56 .24 .08"/>
+    </feComponentTransfer>
+  </filter>
+  <filter id="paper-scan" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues=".96 .82 .55 .29 .10 .045 .025 .012 .005"/>
+      <feFuncG type="table" tableValues="1 .94 .78 .56 .32 .17 .095 .05 .02"/>
+      <feFuncB type="table" tableValues="1 1 1 1 .86 .60 .37 .20 .09"/>
+    </feComponentTransfer>
+  </filter>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.2A9.4 9.4 0 0 1 9.8 3a9.3 9.3 0 1 0 11.2 11.2Z"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="layers" viewBox="0 0 46 38"><path fill="currentColor" d="M0 11 26 0h20L20 11zM0 19 26 8h20L20 19zM0 27 26 16h20L20 27zM0 35 26 24h20L20 35z"/></symbol>
+  <symbol id="circuit" viewBox="0 0 400 400">
+   <g fill="none" stroke="currentColor" stroke-width="1.25">
+    <path d="M0 287h69l38 38h82l46 46h165M0 295h64l38 38h82l46 46h170M0 303h60l38 38h81l46 46h175M0 311h56l38 38h36M0 319h52l38 38h54M0 327h48l38 38h36M0 156h26l18 18v64l42 42h60l26 26h84M0 164h22l14 14v64l46 46h60l26 26h47M400 288h-67l-68 68h-24M400 296h-63l-68 68h-20M400 304h-59l-53 53M400 312h-55l-39 39M400 320h-51l-24 24M400 328h-47l-13 13"/>
+    <circle cx="130" cy="349" r="3"/><circle cx="144" cy="357" r="3"/><circle cx="122" cy="365" r="3"/><circle cx="256" cy="306" r="3"/><circle cx="215" cy="314" r="3"/><circle cx="241" cy="356" r="3"/><circle cx="249" cy="364" r="3"/><circle cx="288" cy="357" r="3"/><circle cx="306" cy="351" r="3"/><circle cx="325" cy="344" r="3"/><circle cx="340" cy="341" r="3"/>
+   </g>
+  </symbol>
+</svg>

@@ -1,0 +1,20 @@
+---
+import { role, type Memory } from '../lib/memories';
+interface Props { memory: Memory }
+const { memory } = Astro.props;
+---
+<h1 tabindex="-1">{memory.title}</h1>
+{memory.id === 'index' ? (
+  <>
+    <p class="role">{role}</p>
+    <div class="skills">
+      {memory.skills.map((skill, index) => (
+        <a href={skill.href}>
+          <span class="meta">0{index + 1}</span>
+          {skill.text}
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      ))}
+    </div>
+  </>
+) : <Fragment set:html={memory.body} />}

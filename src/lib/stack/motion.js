@@ -15,12 +15,12 @@ export function parallax(x,y){
   field.style.transform=`translate3d(${-y*70}px,${x*48}px,0)`;
 }
 
-export function preload(){
+export function preload(renderer){
   const loader=document.querySelector('.loading');
   const image=new Image();
   const src=getComputedStyle(document.documentElement).getPropertyValue('--art').trim();
   image.src=src.slice(4,-1).replace(/^["']|["']$/g,'');
-  const assets=[image.decode(),document.fonts.ready,...Array.from(document.fonts,f=>f.load())];
+  const assets=[renderer,image.decode(),document.fonts.ready,...Array.from(document.fonts,f=>f.load())];
   return async function afterRender(){
     assets.push(new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
     // Never hide usable HTML indefinitely on a failed decode or graphics context.
@@ -48,6 +48,8 @@ export function changeSheet(update,forward){
   if(stage.classList.contains('note'))echo.classList.add('note');
   echo.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
   echo.style.height=old.offsetHeight+'px';
+  // A cloned Astro island would hydrate a second copy of the trail controls.
+  echo.querySelectorAll('astro-island').forEach(island=>island.remove());
   stage.before(echo);
   update();
   const shift=(stage.offsetHeight-echo.offsetHeight)/2;
@@ -56,7 +58,7 @@ export function changeSheet(update,forward){
     {transform:forward?'translate(1.2%,3%) scale(.955) rotate(1deg)':'translate(-12%,7%) rotate(-5deg)',opacity:.7,offset:.68},
     {transform:'scale(.94)',opacity:0}
   ],{duration:480,easing:ease});
-  exit.finished.finally(()=>echo.remove());
+  exit.finished.then(()=>echo.remove(),()=>echo.remove());
   stage.animate([
     {transform:`perspective(1450px) translate(${forward?16:-7}%,${forward?10:-4}%) rotateX(-14deg) rotateZ(${forward?5:-3}deg) scale(.94)`,opacity:0},
     {opacity:1,offset:.3},

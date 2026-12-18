@@ -3,7 +3,7 @@ import {
   DirectionalLight, AmbientLight, BufferGeometry, Float32BufferAttribute,
   Raycaster, CanvasTexture, SRGBColorSpace, MeshBasicMaterial, PlaneGeometry
 } from 'three';
-import plate from './plate.json';
+import plate from '../../../docs/design/card/plate.json';
 import {createPrints} from './print.js';
 
 const mix=(a,b,t)=>a+(b-a)*t;

@@ -1,0 +1,23 @@
+@font-face{font-family:Geist;src:url(../../docs/design/board/assets/geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Plex;src:url(../../docs/design/board/assets/plex.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"Chakra Petch";src:url(../../docs/design/board/assets/chakra-petch.woff2) format('woff2');font-weight:600;font-display:swap}
+
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans)}
+button,input{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+button{padding:0;background:none;border:0;cursor:pointer}
+a{color:inherit;text-underline-offset:.22em}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+::selection{color:#0A142A;background:var(--signal)}
+svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.meta{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.065em}
+.action,.icon-btn{display:inline-flex;align-items:center;justify-content:center}
+.action,.icon-btn{
+  border:1px solid var(--rule);border-radius:var(--radius);min-height:var(--tap);padding:0 16px;gap:12px;
+  font:550 14px/1.2 var(--sans);text-decoration:none;transition:background-color var(--time),border-color var(--time);
+}
+.action.primary{background:var(--action);border-color:var(--action);color:var(--on-action)}
+.action:hover,.icon-btn:hover{border-color:var(--accent);background:var(--track);color:var(--ink)}
+.action.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.icon-btn{width:var(--tap);padding:0;flex:none}

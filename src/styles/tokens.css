@@ -1,0 +1,16 @@
+:root {
+  color-scheme: light;
+  --paper:#F6F5EF; --sheet:#FFFEF9; --ink:#171919; --secondary:#575951;
+  --accent:#183DE1; --action:#183DE1; --on-action:#FFFFFF;
+  --rule:#C6C7BF; --track:#E6E6DF; --signal:#E3FC54; --trace:#97B4FB;
+  --sans:Geist,sans-serif; --mono:Plex,monospace;
+  --display:"Chakra Petch",sans-serif; --reading:var(--sans); --weight:600; --tracking:-.022em;
+  --unit:4px; --gap:16px; --radius:3px; --tap:44px;
+  --time:180ms; --ease:cubic-bezier(.2,.7,.3,1);
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --paper:#080F22; --sheet:#0D1932; --ink:#F5F8FF; --secondary:#C2CFE6;
+  --accent:#94B6FF; --action:#E3FC54; --on-action:#0A142A;
+  --rule:#495E80; --track:#1B2B4A; --signal:#E3FC54; --trace:#578CFF;
+}

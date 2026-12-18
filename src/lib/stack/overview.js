@@ -11,7 +11,8 @@ export function createOverview(stage,getPlate,promote){
   const [prev,choose,next,cancel]=panel.querySelectorAll('button');
   let cards=[],active=0,sign=1,progress=0,pan=0,raised=[];
   let state='reading',frame=0,press=null;
-  const plate=()=>stage.classList.contains('rendered')?getPlate():null;
+  // Finish an open list in HTML if the optional renderer arrives mid-selection.
+  const plate=()=>fallback.hidden&&stage.classList.contains('rendered')?getPlate():null;
   const ready=()=>state==='open';
 
   function pose(t,pull=0,chosen=-1){

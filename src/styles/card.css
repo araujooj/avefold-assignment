@@ -1,6 +1,6 @@
 :root{
   --desk:#e8e8e1;--grid:#6e745028;--edge:#001078;--cast:#3a402b38;--surface:#faf8ef;
-  --art:url(assets/studies.webp);--perspective:1450px;
+  --art:url(../../docs/design/board/assets/studies.webp);--perspective:1450px;
 }
 :root[data-theme=dark]{
   --desk:#040918;--grid:#86a8ff22;--edge:#295ff5;--cast:#020414aa;--surface:#0d1835;
@@ -146,7 +146,7 @@ html:has(dialog[open]){overflow:hidden}
 [data-browse] .stage{cursor:auto}
 [data-browse] .stage canvas{pointer-events:auto}
 [data-browse] .stage.pick{cursor:pointer}
-[data-browse] .stage:not(.rendered),[data-browse] .deck::before,[data-browse] .deck::after{visibility:hidden}
+[data-browse] .stage:has(+ #fallback:not([hidden])),[data-browse] .stage:not(.rendered),[data-browse] .deck::before,[data-browse] .deck::after{visibility:hidden}
 #fallback:not([hidden]){
   position:absolute;inset:5% 0 24%;display:flex;gap:8px;flex-direction:column;
   overflow:auto;max-width:480px;margin:auto;visibility:visible

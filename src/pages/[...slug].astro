@@ -1,0 +1,121 @@
+---
+import '../styles/global.css';
+import Symbols from '../components/Symbols.astro';
+import ReadingFace from '../components/ReadingFace.astro';
+import Trail from '../components/Trail';
+import ThemePicker from '../components/ThemePicker';
+import { memories, profile, city, role, type Memory } from '../lib/memories';
+
+export function getStaticPaths() {
+  return memories.map(memory => ({
+    params: { slug: memory.id === 'index' ? undefined : memory.id },
+    props: { memory },
+  }));
+}
+
+interface Props { memory: Memory }
+const { memory } = Astro.props;
+const home = memory.id === 'index';
+const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{memory.title} · Memex</title>
+  <meta name="description" content={home ? profile.title + ' · ' + role + ' · ' + city : memory.intro} />
+  <link rel="icon" href="/memex.svg" />
+  <script is:inline>
+    try {
+      if (localStorage.getItem('memex-card-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <noscript><style is:inline>.themes, .tools, #trail { display: none !important }</style></noscript>
+</head>
+<body>
+<Symbols />
+<div class="loading" role="status">
+  <svg viewBox="0 0 160 82" aria-hidden="true">
+    <defs><filter id="merge" x="-40%" width="180%" y="-60%" height="220%">
+      <feGaussianBlur stdDeviation="4"/>
+      <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/>
+    </filter></defs>
+    <g fill="currentColor" filter="url(#merge)">
+      <circle cx="80" cy="41" r="14"/><circle cx="80" cy="41" r="11"/><circle cx="80" cy="41" r="11"/>
+    </g>
+  </svg>
+  <span class="meta">Loading memories</span>
+</div>
+<svg class="field" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+<header>
+  <a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 46 38"><use href="#layers"/></svg>Memex</a>
+  <ThemePicker client:load />
+</header>
+<main>
+  <div class="deck">
+   <div class:list={["stage", { note: !home }]} data-study={memory.art}>
+    <canvas aria-hidden="true"></canvas>
+    <article>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="strip meta">
+        <span class="record"><i></i><span id="record">MX–{memory.code} / {memory.name}</span></span>
+        <span class="punch" aria-hidden="true"></span>
+        <span id="location" data-city={city}>{home ? city : "Memory 01"}</span>
+      </div>
+      <div class="middle">
+        <figure aria-hidden="true">
+          <div class="graphic">
+            <svg class="wires" aria-hidden="true" viewBox="0 0 400 400"><use href="#circuit"/></svg>
+          </div>
+          <span class="brackets" aria-hidden="true"></span>
+        </figure>
+        <div id="content"><ReadingFace memory={memory} /></div>
+      </div>
+      <div class="bottom">
+        <Trail client:load initial={memory.id} names={names} />
+        <svg class="contacts" aria-hidden="true" viewBox="0 0 340 48" fill="none" stroke="currentColor" stroke-width="1.25">
+          <path d="M6 8h61l16 16h89l19-19h45l12 12h46M30 23h42l9 9h94l20-20h37l12 12h80M85 40h94l20-20h28l12 12h63M195 34l9-9h18l15 15h33"/>
+          <circle cx="6" cy="8" r="3"/><circle cx="30" cy="23" r="3"/><circle cx="85" cy="40" r="3"/><circle cx="294" cy="17" r="3"/><circle cx="324" cy="24" r="3"/><circle cx="302" cy="32" r="3"/><circle cx="270" cy="40" r="3"/>
+        </svg>
+        <div class="actions">
+          <button id="back" hidden><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>Back</button>
+          <a id="home" class="flex items-center no-underline" href="/" hidden={home}>Profile</a>
+          <div class="barcode" aria-hidden="true" hidden={!home}></div>
+        </div>
+      </div>
+    </article>
+   </div>
+    <div id="fallback" hidden></div>
+   </div>
+  <div class="tools">
+    <span class="hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8-4 4 4 4m14-8 4 4-4 4M1 12h22"/></svg><span>Drag to tilt</span></span>
+    <button id="spread" aria-expanded="false" aria-controls="overview">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+      View stack <span class="count meta">01</span>
+    </button>
+  </div>
+  <section id="overview" aria-label="Memory stack" hidden>
+    <div class="preview" aria-live="polite" aria-atomic="true">
+      <span class="meta"></span><h2></h2><p></p>
+    </div>
+    <div class="controls">
+      <button class="icon-btn" aria-label="Previous card"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button id="choose" class="action primary"></button>
+      <button class="icon-btn" aria-label="Next card"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="icon-btn" aria-label="Close stack"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+  </section>
+</main>
+<footer class="meta"><span>Memex &nbsp; / &nbsp; Personal archive</span><span class="scale"></span><span>{city}</span></footer>
+{memories.map(note => (
+  <template data-id={note.id} data-url={note.url} data-name={note.name} data-code={note.code}
+    data-title={note.title} data-art={note.art} data-summary={note.intro.split(/(?<=\.)\s+/)[0]}>
+    <ReadingFace memory={note} />
+  </template>
+))}
+<script>
+  import '../lib/explorer.js';
+</script>
+</body>
+</html>

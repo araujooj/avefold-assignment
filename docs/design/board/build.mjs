@@ -2,7 +2,9 @@
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
 const path = file => new URL(file,import.meta.url);
 const read = file => readFileSync(path(file),'utf8');
-const css = ['system.css','board.css'].map(read).join('\n').replace(/url\((assets\/[^)]+)\)/g,(_,file)=>{
+const css = ['system.css','board.css'].map(read).join('\n')
+  .replace(/@import "([^"]+)";/g,(_,file)=>read(file))
+  .replace(/url\((assets\/[^)]+)\)/g,(_,file)=>{
   const type = file.endsWith('.webp') ? 'image/webp' : 'font/woff2';
   return 'url(data:'+type+';base64,'+readFileSync(path(file)).toString('base64')+')';
 });

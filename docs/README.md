@@ -4,6 +4,7 @@ The first release is a responsive profile card for the AveFold assignment. It sh
 
 ## Where to start
 
+- [Astro portfolio](../README.md) gives local setup, build and test instructions.
 - [Physical card study](../card-study.html) tests tilt, circuit lighting and the memory trail. [Build notes](design/card/README.md) explain how to reproduce it.
 - [Interactive reference board](../reference-board.html) previews both themes with visual studies and interactive component examples.
 - [Design system](../DESIGN.md) records the materials, theme tokens, type and component behavior.
@@ -17,6 +18,7 @@ The first release is a responsive profile card for the AveFold assignment. It sh
 - [ADR 0003](decisions/0003-3d-profile-card.md) records the choice of Blender and Three.js for the card.
 - [ADR 0004](decisions/0004-exploration-trail.md) defines what the visitor’s trail remembers and how to test it.
 - [ADR 0005](decisions/0005-stack-and-trail.md) separates the physical order of cards from the chronological trail.
+- [ADR 0006](decisions/0006-astro-and-base-ui.md) records the static routes, Base UI controls and shared Three.js scene.
 
 ## First release
 
@@ -30,5 +32,5 @@ The first release is a responsive profile card for the AveFold assignment. It sh
 1. **Discovery.** Gabriel chose a connected profile that can grow into a digital garden.
 2. **Concept.** The same Memex reveals printed paper in light mode and internal circuitry in dark mode.
 3. **Design system.** Chakra Petch for headings, Geist for reading and IBM Plex Mono for metadata.
-4. **Physical interaction, in review.** Review the tilt and the transition between linked notes. The first prototype uses Blender and Three.js with live HTML. The production stack and hosting remain open.
-5. **Build and verify.** Implement the card, check keyboard and touch interaction, test both themes and reduced motion, and document fixes before delivery.
+4. **Physical interaction.** The Astro site and the prototype share the same turn, spread and shuffle. The profile and memories remain readable as HTML.
+5. **Build and verify.** The static build and Playwright checks run locally. Hosting and assignment submission remain open.

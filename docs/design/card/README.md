@@ -11,10 +11,10 @@ This is a standalone prototype. It uses the anonymous study portrait and the exi
 ## How it works
 
 - [plate.py](plate.py) builds a beveled blank in Blender with one chamfered corner. It exports indexed triangles to [plate.json](plate.json).
-- [renderer.js](renderer.js) keeps one Three.js group for every occurrence in the stack. Each holds the paper, conductive film and backing. A perspective camera projects the front group to the screen. The HTML text and links follow its world matrix with the vertical coordinate flipped for CSS.
-- [print.js](print.js) draws the reverse of each memory on a canvas. Repeated visits share the same texture. Theme changes and changes between portrait and landscape invalidate the cache.
-- [interaction.js](interaction.js) connects the drag, links, visit history and card order. [overview.js](overview.js) drives the turn, selection and return in the existing scene. Three.js raycasting identifies the sheet under the pointer. Keyboard controls use the same ordering. Reduced motion skips the movement. Without WebGL, a list of buttons replaces the spread.
-- [motion.js](motion.js) coordinates the slide, ink bands, contour parallax and loading indicator. The loader waits for the embedded image, fonts and initial render. It stays hidden on fast loads and releases after 3.5 seconds even if an asset stalls.
+- [renderer.js](../../../src/lib/stack/renderer.js) keeps one Three.js group for every occurrence in the stack. Each holds the paper, conductive film and backing. A perspective camera projects the front group to the screen. The HTML text and links follow its world matrix with the vertical coordinate flipped for CSS.
+- [print.js](../../../src/lib/stack/print.js) draws the reverse of each memory on a canvas. Repeated visits share the same texture. Theme changes and changes between portrait and landscape invalidate the cache.
+- [interaction.js](interaction.js) connects the drag, links, visit history and card order. [overview.js](../../../src/lib/stack/overview.js) drives the turn, selection and return in the existing scene. Three.js raycasting identifies the sheet under the pointer. Keyboard controls use the same ordering. Reduced motion skips the movement. Without WebGL, a list of buttons replaces the spread.
+- [motion.js](../../../src/lib/stack/motion.js) coordinates the slide, ink bands, contour parallax and loading indicator. The loader waits for the embedded image, fonts and initial render. It stays hidden on fast loads and releases after 3.5 seconds even if an asset stalls.
 - [build.mjs](build.mjs) reads the curated [content](../../../content/index.md) at build time and packages the notes, local assets, license notices and scripts into one HTML file. Only repository-authored Markdown belongs in this build.
 
 ## Rebuild
