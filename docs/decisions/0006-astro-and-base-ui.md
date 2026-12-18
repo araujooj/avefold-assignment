@@ -10,7 +10,7 @@ The [linked notes](0002-connected-markdown.md) need individual URLs. During an e
 
 Astro builds one HTML page per curated Markdown file. Each page contains its current reading face and inert templates for the other memories. Normal links work without JavaScript. The explorer intercepts ordinary same-site memory clicks, records the URL and history state, then replaces only the reading face. Modified clicks and external links keep browser behavior.
 
-React hydrates two Base UI components, the color radio group and the memory trail dialog. Tailwind utilities style their states and use the same CSS variables as the reference board. The explorer publishes visit changes to the dialog. Theme changes update the root attribute and the lighting in the scene.
+React hydrates two Base UI components, the color radio group and the memory trail dialog. Tailwind utilities style their states and use the same CSS variables as the reference board. The dialog subscribes to the [same memory snapshot](0005-stack-and-trail.md) that the explorer reads. Theme changes update the root attribute and the lighting in the scene.
 
 The 3D renderer loads independently. The site and standalone study share the Blender geometry, motion, canvas prints, tilt and selection logic. A list of buttons remains usable if WebGL fails or the visitor opens the pack before it finishes loading.
 

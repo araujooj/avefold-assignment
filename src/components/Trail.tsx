@@ -1,31 +1,26 @@
 import { Button } from '@base-ui/react/button';
 import { Dialog } from '@base-ui/react/dialog';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { getMemories, type MemorySnapshot, retrace, subscribe } from '../lib/stack/memories.ts';
 
-type Props = { initial: string; names: Record<string, string> };
+type Props = { initial: MemorySnapshot; names: Record<string, string> };
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export default function Trail({ initial, names }: Props) {
-  const [route, setRoute] = useState<string[]>([initial]);
+  const memories = useSyncExternalStore(subscribe, getMemories, () => null);
+  const { ids, current, count, marks } = memories ?? initial;
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    function sync() {
-      setOpen(false);
-      setRoute(history.state?.route ?? [initial]);
-    }
-    sync();
-    window.addEventListener('memex:visit', sync);
-    return () => window.removeEventListener('memex:visit', sync);
-  }, [initial]);
+  useEffect(() => setOpen(false), [memories]);
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger id="trail">
         <span className="marks" aria-hidden="true">
-          {route.slice(-5).map((_, i) => <i key={i} />)}
+          {marks.map((id) => (
+            <i key={id} />
+          ))}
         </span>
-        Memory trail <span className="count meta">{pad(route.length)}</span>
+        Memory trail <span className="count meta">{count}</span>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-30 bg-[#070c23a8] backdrop-blur-xs" />
@@ -33,26 +28,34 @@ export default function Trail({ initial, names }: Props) {
           <div className="flex items-center justify-between">
             <Dialog.Title className="text-[28px]">Memory trail</Dialog.Title>
             <Dialog.Close className="icon-btn" aria-label="Close trail">
-              <svg className="icon" aria-hidden="true"><use href="#x" /></svg>
+              <svg className="icon" aria-hidden="true">
+                <use href="#x" />
+              </svg>
             </Dialog.Close>
           </div>
           <Dialog.Description className="mt-2 text-sm text-muted">
-            Choose a visit to retrace your steps.
+            Choose a memory to return to your latest visit.
           </Dialog.Description>
-          <ol ref={list => { if (list) list.scrollTop = list.scrollHeight; }}>
-            {route.map((id, i) => {
-              const current = i === route.length - 1;
+          <ol
+            ref={(list) => {
+              if (list) list.scrollTop = list.scrollHeight;
+            }}
+          >
+            {ids.map((id, i) => {
+              const active = id === current;
               return (
-                <li key={i}>
-                  <Button aria-current={current ? 'step' : undefined}
+                <li key={id}>
+                  <Button
+                    aria-current={active ? 'step' : undefined}
                     className="rounded-sm hover:bg-track"
                     onClick={() => {
                       setOpen(false);
-                      if (!current) history.go(i + 1 - route.length);
-                    }}>
+                      retrace(id);
+                    }}
+                  >
                     <span className="meta">{pad(i + 1)}</span>
                     {names[id]}
-                    {current && <span className="meta ml-auto">Current</span>}
+                    {active && <span className="meta ml-auto">Current</span>}
                   </Button>
                 </li>
               );

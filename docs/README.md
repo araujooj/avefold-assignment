@@ -17,7 +17,7 @@ The first release is a responsive profile card for the AveFold assignment. It sh
 - [ADR 0002](decisions/0002-connected-markdown.md) describes the linked Markdown collection and future Niv integration.
 - [ADR 0003](decisions/0003-3d-profile-card.md) records the choice of Blender and Three.js for the card.
 - [ADR 0004](decisions/0004-exploration-trail.md) defines what the visitor’s trail remembers and how to test it.
-- [ADR 0005](decisions/0005-stack-and-trail.md) separates the physical order of cards from the chronological trail.
+- [ADR 0005](decisions/0005-stack-and-trail.md) explains how the trail and stack share one order while browser history preserves every visit.
 - [ADR 0006](decisions/0006-astro-and-base-ui.md) records the static routes, Base UI controls and shared Three.js scene.
 
 ## First release

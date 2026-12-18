@@ -33,6 +33,9 @@ function ease(t: number, a: number, b: number) {
 
 export function mountPlate(stage: HTMLElement) {
   const canvas = $<HTMLCanvasElement>('canvas', stage);
+  const deck = $('.deck');
+  let stride = 0,
+    spreadHeight = 0;
   const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
   if (!context) return null;
   const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
@@ -158,14 +161,16 @@ export function mountPlate(stage: HTMLElement) {
     const aligned = ease(turn, 0, 0.46),
       fan = ease(turn, 0.54, 1);
     const spread = innerWidth;
-    const slots = Math.min(last + 1, spread <= 760 ? 3 : 5);
+    const mobile = spread <= 760;
+    const slots = Math.min(last + 1, mobile ? 3 : 5);
     const mid = (slots - 1) / 2;
-    const focus = Math.max(mid, Math.min(last - mid, center));
+    const focus = mobile ? center : Math.max(mid, Math.min(last - mid, center));
     const spacing = h > w ? 0.82 : sign < 0 ? 0.83 : 0.72;
     const size = Math.min(
       w * 0.6,
       (spread * 0.91) / (1 + (slots - 1) * spacing),
       h > w ? 240 : 510,
+      mobile ? (Math.max(128, (innerHeight - 330) / 1.2) * w) / h : Infinity,
     );
 
     const lift = ease(transfer, 0, 0.32) * (1 - ease(transfer, 0.62, 1));
@@ -177,9 +182,16 @@ export function mountPlate(stage: HTMLElement) {
     const cross = ease(transfer, 0.33, 0.61);
     const angle =
       sign * ((aligned * Math.PI) / 2 + 0.76 * fan) + (turn ? startY : tiltY) * (1 - aligned);
-    const stride = size * spacing;
+    stride = size * spacing;
+    // In the spread the HTML reading face still measures the full sheet.
+    // Lay out the mobile preview below the scaled meshes instead.
+    const height = Math.round((h * size) / w);
+    if (height !== spreadHeight) {
+      spreadHeight = height;
+      deck.style.setProperty('--spread-height', height + 'px');
+    }
     // Keep both the chosen slot and the front in frame during a long shuffle.
-    const windowCenter = mix(focus, Math.max(mid, last - mid), cross);
+    const windowCenter = mix(focus, mobile ? last : Math.max(mid, last - mid), cross);
     const compression = 1 - lift * 0.42;
     // Keep all edges distinct, including sheets hidden under the reading face.
     // Compress very long packs to fit the viewport while they turn.
@@ -292,6 +304,9 @@ export function mountPlate(stage: HTMLElement) {
     setLight,
     setDeck,
     pick,
+    get stride() {
+      return stride;
+    },
     rotate(x: number, y: number) {
       tiltX = x;
       tiltY = y;

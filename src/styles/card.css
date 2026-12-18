@@ -13,7 +13,9 @@ body{
 }
 header,footer,.strip,.bottom,.dialog-bar{display:flex;align-items:center;justify-content:space-between}
 header,footer{width:min(90%,1480px);margin:0 auto}
-header{padding:26px 0}
+header{position:relative;z-index:3;padding:26px 0}
+#close-stack{position:absolute;right:0;top:calc(100% - 4px);background:var(--sheet)}
+#close-stack:hover{background:var(--track)}
 .brand{align-items:center;display:flex;text-decoration:none;gap:9px;font-size:28px;letter-spacing:-.068em;font-weight:670}
 .brand svg{width:38px;color:var(--accent)}
 .themes{border:1px solid var(--rule)}
@@ -31,8 +33,11 @@ article{position:relative;transform:var(--pose);padding:0 4%;border-radius:14px;
 .grain{position:absolute;inset:2px;pointer-events:none;opacity:.105;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' opacity='.9' d='M0 0h144v144H0z'/%3E%3C/svg%3E");clip-path:polygon(0 0,95.5% 0,100% 8%,100% 100%,0 100%)}
 .strip,.bottom{position:relative;min-height:64px;gap:8px}
 .strip{border-bottom:1px solid var(--rule);color:var(--secondary);padding-right:2%}
-.record,.actions,#back,#trail,.marks,.hint{display:flex;align-items:center}
+.place,.record,.actions,#back,#trail,.marks,.hint{display:flex;align-items:center}
 .record{color:var(--accent);gap:10px}
+.place{gap:8px}
+.flag{font:18px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;letter-spacing:0}
+.note .flag{display:none}
 .record i{width:26px;height:13px;background:repeating-linear-gradient(115deg,currentColor 0 3px,transparent 3px 5px)}
 .punch{position:absolute;left:50%;transform:translateX(-50%);width:56px;height:10px;border-radius:12px;background:var(--desk);box-shadow:inset 0 2px 3px #0006,0 1px 1px #fff6}
 .middle{display:grid;grid-template-columns:42% 1fr;gap:5.5%;align-items:center;padding:30px 0;position:relative}
@@ -56,12 +61,21 @@ figure{position:relative;margin:0;aspect-ratio:1}
 .stage.dragging{user-select:none}
 h1,h2{font:600 clamp(34px,4.35vw,46px)/1.08 var(--display);letter-spacing:-.035em;margin:0;text-wrap:balance}
 h1:focus{outline:none}
-.role{color:var(--accent);font-size:clamp(16px,1.9vw,19px);margin:7px 0 24px;font-weight:510;letter-spacing:-.025em}
-.skills{border-top:1px solid var(--rule)}
-.skills a{display:flex;align-items:center;text-decoration:none;min-height:55px;gap:17px;border-bottom:1px solid var(--rule);font-weight:510;transition:padding .2s}
-.skills a:hover,.skills a:focus-visible{padding-inline:8px;background:var(--track)}
-.skills .meta,.skills svg{color:var(--accent)}
-.skills svg{margin-left:auto;width:21px;height:21px}
+.role{color:var(--accent);font-size:clamp(16px,1.9vw,19px);margin:7px 0 16px;font-weight:510;letter-spacing:-.025em}
+.bio{font-size:16px;line-height:1.55;letter-spacing:-.01em;margin:0 0 22px;text-wrap:balance}
+.bio a{color:var(--accent);font-weight:560;text-decoration:underline;text-decoration-thickness:1px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;container-type:inline-size;justify-content:center}
+.skills a{display:inline-flex;flex:1 0 auto;align-items:center;justify-content:center;gap:clamp(3px,1.7cqi,7px);
+  min-height:var(--tap);padding:0 6px;white-space:nowrap;text-decoration:none;
+  border:1px solid color-mix(in srgb,var(--accent) 32%,var(--rule));border-radius:999px;
+  background:color-mix(in srgb,var(--accent) 5%,var(--sheet));font-size:clamp(12px,3.65cqi,14px);
+  font-weight:550;letter-spacing:-.015em;transition:background-color var(--time),border-color var(--time)}
+.skills svg.icon{color:var(--accent);width:clamp(14px,4.5cqi,18px);height:auto;aspect-ratio:1;stroke-width:1.8}
+.skills svg:last-child{width:clamp(13px,4cqi,16px);transition:transform var(--time) var(--ease)}
+.skills a:is(:hover,:focus-visible){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--sheet))}
+@media(prefers-reduced-motion:no-preference){
+  .skills a:is(:hover,:focus-visible) svg:last-child{transform:translateX(2px)}
+}
 .bottom{border-top:1px solid var(--rule);min-height:69px}
 .contacts{width:40%;color:var(--accent);opacity:.12;transition:opacity .4s}
 [data-theme=dark] .contacts{color:#8edbff;opacity:.98;filter:drop-shadow(0 0 4px #0874ff)}
@@ -94,8 +108,8 @@ ol button[aria-current],ol button:hover{color:var(--accent)}
   main{padding:20px 0}
   .deck{width:min(90vw,460px)}
   .brand{font-size:23px;gap:5px}.brand svg{width:29px}
-  .themes label{font-size:13px;min-width:65px;gap:5px}
-  .middle{grid-template-columns:1fr;gap:22px;padding:20px 0 10px}
+  .themes label{font-size:0;min-width:var(--tap);min-height:var(--tap);gap:0}
+  .middle{grid-template-columns:minmax(0,1fr);gap:22px;padding:20px 0 10px}
   figure{width:min(55%,206px);margin:auto}
   .note figure{display:none}
   article{padding:0 6%}
@@ -104,13 +118,27 @@ ol button[aria-current],ol button:hover{color:var(--accent)}
   .role{text-align:center;margin:4px 0 15px;font-size:16px}
   .note h1{text-align:left;font-size:26px}
   .note .middle{padding-bottom:20px}
-  .skills a{font-size:15px;min-height:48px;gap:10px}
-  .skills a:last-child{border-bottom:none}
+  .bio{font-size:15px;line-height:1.48;margin:0 0 17px;text-align:center}
+  /* Extend the scrollport through the article's 6% inset on each side. */
+  .skills{position:relative;flex-wrap:nowrap;justify-content:flex-start;gap:10px;
+    margin:0 calc(-6% / .88) 10px;padding-block:6px;overflow-x:auto;scrollbar-width:none;
+    scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;
+    mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);
+    -webkit-user-select:none;user-select:none}
+  .skills::-webkit-scrollbar{display:none}
+  .skills a{flex:none;scroll-snap-align:center;scroll-snap-stop:always;gap:8px;padding-inline:17px;font-size:14px}
+  .skills svg.icon{width:18px}
+  .skills svg.icon:last-child{width:16px}
+  .place{gap:5px}.flag{font-size:16px}
   .bottom{min-height:56px}.barcode{width:75px;height:21px}
   #trail,#home,#back{font-size:13px;gap:6px}.actions{gap:10px}
   .note .marks,.contacts{display:none}
   .tools{margin-top:28px}
   footer.meta{font-size:9px}
+}
+@media(max-width:365px){
+  .strip{letter-spacing:.025em;padding-right:1%}
+  .record{gap:6px}.record i{width:17px}
 }
 @media(prefers-reduced-motion:reduce){.hint{display:none}}
 
@@ -160,7 +188,6 @@ html:has(dialog[open]){overflow:hidden}
 #overview{position:relative;width:min(92vw,700px);height:44px;margin-top:-44px;text-align:center;z-index:2}
 .controls{display:flex;gap:8px;justify-content:center}
 .controls button:first-child svg{transform:rotate(180deg)}
-.controls button:last-child{margin-left:10px}
 .controls button:not(.primary){background:var(--sheet)}
 .controls button:not(.primary):enabled:hover{background:var(--track)}
 #choose{min-width:154px}
@@ -178,7 +205,6 @@ html:has(dialog[open]){overflow:hidden}
   .hint{font-size:12px;gap:6px}
   #spread{font-size:13px;padding:0 10px;gap:7px}
   .controls{gap:5px}
-  .controls button:last-child{margin-left:1px}
   #choose{min-width:0;width:min(44vw,158px);padding:0 6px}
 }
 @media(prefers-reduced-motion:reduce){.loading{visibility:hidden}}
@@ -191,3 +217,23 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:760px) and (max-resolution:1.5dppx){
   :root{--portrait:url(../assets/gabriel-small.webp)}
 }
+
+/* Reserve the scaled height of the open pack and keep the canvas at its
+   reading size so the same Three.js camera and touch coordinates still work. */
+@media(max-width:760px){
+  [data-browse=stack] main{overflow:clip}
+  [data-browse=stack] .deck{
+    height:var(--spread-height);margin:calc(var(--spread-height) * .18) 0 24px;flex:none
+  }
+  [data-browse=stack] .stage{
+    position:absolute;width:100%;top:50%;transform:translateY(-50%);cursor:grab
+  }
+  [data-browse=stack] .tools{display:none}
+  [data-browse=stack] #overview{
+    height:166px;margin:0;flex:none;display:flex;flex-direction:column;gap:16px
+  }
+  [data-browse=stack] #overview[hidden]{display:flex!important;visibility:hidden;pointer-events:none}
+  [data-browse=stack] .preview{position:static;order:1}
+}
+[data-browse] .stage.panning{cursor:grabbing;user-select:none}
+[data-browse] .stage canvas{touch-action:pan-y pinch-zoom}

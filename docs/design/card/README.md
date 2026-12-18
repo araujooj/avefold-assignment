@@ -1,10 +1,10 @@
 # Physical card study 04
 
-Open [card-study.html](../../../card-study.html) directly in a browser. Follow **Domain-driven design** and then **built Niv** to collect three memories.
+Open [card-study.html](../../../card-study.html) directly in a browser. Follow **DDD** (domain-driven design) and then **built Niv** to collect three memories.
 
-- Drag the illustration or top strip gently to tilt the card. Drag more than 100 CSS pixels to either side and release. The pack turns and spreads in 960 ms, the same duration as **View stack**. Drag distance and speed only affect the initial tilt.
-- Hover over a sheet or use the left and right arrow keys to lift it. Swipe horizontally on a phone or use the preview arrows. Click a sheet or choose **Bring to front**. Escape returns to the card you were reading. Home and End select the oldest sheet and the front sheet. Enter confirms the selection.
-- **Memory trail** retraces an earlier visit. **View stack** reorders existing sheets. The two counts can differ after a promotion, as described in [ADR 0005](../../decisions/0005-stack-and-trail.md).
+- Drag the illustration or top strip gently to tilt the card. Drag more than 100 CSS pixels to either side and release. The pack opens in 450 ms by drag or **View stack**. Closing the stack and bringing another card forward each take 450 ms. Drag distance and speed only affect the initial tilt.
+- Hover over a sheet or use the left and right arrow keys to lift it. On a phone, drag horizontally across several sheets to preview them, then release to center the nearest one. The arrows under the spread move one sheet at a time. Click a sheet or choose **Bring to front**. Escape returns to the card you were reading. Home and End select the oldest sheet and the front sheet. Enter confirms the selection.
+- **Memory trail** returns to the last visit to a memory. **View stack** brings a sheet forward. Both use the [same order and count](../../decisions/0005-stack-and-trail.md).
 
 This is a standalone prototype. It uses a cobalt halftone portrait generated from Gabriel’s photos. The same print appears on both sides of the profile card. Dark mode remaps the ink to blue light and overlays the circuit paths. A smaller WebP reduces moiré on low-density mobile screens. The height adapts to each note while the width and controls stay consistent. At phone widths the portrait sits above the name and the notes use the full reading width.
 
@@ -23,11 +23,11 @@ From this directory with Node.js and npm, run `npm ci` followed by `npm run buil
 
 ## Review checks
 
-Check the light and dark surfaces on desktop and phone. Follow Profile → VectorVest → Connected writing → Niv → VectorVest. Return to the first VectorVest entry from the trail, then use Back to reach Profile. Check that the page still works when WebGL is unavailable.
+Check the light and dark surfaces on desktop and phone. Follow Profile → VectorVest → Connected writing → Niv → VectorVest. Choose Connected writing from the trail, then use Back to reach VectorVest. Check that the page still works when WebGL is unavailable.
 
 Early testing caught a canvas extending 16 pixels beyond the mobile viewport and stepped corners from the initial bevel. Clipping the canvas at the page boundary and specifying a circular bevel profile resolved those issues.
 
-For a shuffle check, open the stack after Profile → VectorVest → Connected writing → Niv → VectorVest. Verify that the deck has four sheets and the trail has five visits. Select Niv. The deck still contains four sheets, the trail contains six visits, and Back restores VectorVest at the front. Repeat with a leftward drag, with reduced motion and with WebGL disabled.
+For a shuffle check, open the stack after Profile → VectorVest → Connected writing → Niv → VectorVest. Verify that the stack and trail each show four memories. Bring Niv forward. Both counts should stay at four. Back restores VectorVest at the front. Repeat with a leftward drag, with reduced motion and with WebGL disabled.
 
 ## Motion references
 

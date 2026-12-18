@@ -72,6 +72,9 @@ export function changeSheet(update: () => void, forward: boolean) {
   // A cloned Astro island would hydrate a second copy of the trail controls.
   echo.querySelectorAll('astro-island').forEach((island) => island.remove());
   stage.before(echo);
+  // cloneNode resets the scroll position of the outgoing profile.
+  const rail = echo.querySelector('.skills');
+  if (rail) rail.scrollLeft = $('.skills', old).scrollLeft;
   update();
   const shift = (stage.offsetHeight - echo.offsetHeight) / 2;
   const exit = echo.animate(

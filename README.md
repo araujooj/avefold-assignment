@@ -1,6 +1,6 @@
 # Memex · Gabriel Araujo Rudy
 
-A portfolio built around a stack of linked memories. Start with a skill on the profile, follow a connection and turn the pack to inspect earlier cards. **Memory trail** retraces visits. **View stack** lets you bring a card back to the front while keeping the other cards in place.
+A portfolio built around a stack of linked memories. Start with a skill on the profile, follow a connection and turn the pack to inspect earlier cards. **Memory trail** lists each card once and returns you to your last visit to that card. **View stack** lets you bring a card back to the front while keeping the other cards in place.
 
 ## Run locally
 
@@ -26,7 +26,7 @@ The TypeScript study builders regenerate the two standalone HTML files. Playwrig
 
 ## Edit the portfolio
 
-- Edit [content/index.md](content/index.md) to change the profile. The first paragraph holds the role and city. The list holds three links to skills.
+- Edit [content/index.md](content/index.md) to change the profile. The first paragraph holds the role and city. The second is the short bio. Add three or more skill links with compact labels and Markdown titles for the full names. On mobile, swipe the row in either direction to loop through them.
 - Add memories as Markdown files in [content](content/) with one heading and an introductory paragraph. Assign a stable card code, label and illustration in [memories.ts](src/lib/memories.ts). Only trusted project content belongs here. The build checks local Markdown links.
 - Change the palette in [tokens.css](src/styles/tokens.css). The page, board and physical study share these values. [DESIGN.md](DESIGN.md) explains their use.
 - See the [project journal](docs/README.md) for discovery notes and decisions, including [the Astro architecture](docs/decisions/0006-astro-and-base-ui.md) and [the Blender workflow](docs/design/card/README.md).

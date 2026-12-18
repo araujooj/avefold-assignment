@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { build } from 'esbuild';
-import { marked, type Tokens } from 'marked';
+import { marked } from 'marked';
+import { readProfile } from '../../../src/lib/profile.ts';
 
 const file = (name: string) => new URL(name, import.meta.url);
 const read = (name: string) => readFileSync(file(name), 'utf8');
@@ -39,19 +40,7 @@ for (const name of readdirSync(file(content)).filter((n) => n.endsWith('.md'))) 
   const [title, ...lines] = md.trim().split('\n');
   notes[id] = { title: title.slice(2), body: marked.parse(lines.join('\n'), { async: false }) };
 }
-const intro = marked.lexer(read(content + 'index.md'));
-const role = intro.find((t): t is Tokens.Paragraph => t.type === 'paragraph');
-const skills = intro.find((t): t is Tokens.List => t.type === 'list');
-if (!role || !skills) throw new Error('Expected profile role and skills');
-const profile = {
-  role: role.text,
-  skills: skills.items.map((item) => {
-    const text = item.tokens.find((t): t is Tokens.Text => t.type === 'text');
-    const link = text?.tokens?.find((t): t is Tokens.Link => t.type === 'link');
-    if (!link) throw new Error('Expected a skill link');
-    return { text: link.text, href: link.href };
-  }),
-};
+const profile = readProfile(marked.lexer(read(content + 'index.md')));
 const compiled = await build({
   absWorkingDir: file('.').pathname,
   nodePaths: [file('node_modules').pathname],

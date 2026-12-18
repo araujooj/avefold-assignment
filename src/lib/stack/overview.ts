@@ -4,7 +4,7 @@ import { reduce, ink } from './motion.ts';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const clamp = (t: number) => Math.max(0, Math.min(1, t));
-const OPEN_MS = 960;
+const TURN_MS = 450;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 export function createOverview(
@@ -13,10 +13,11 @@ export function createOverview(
   promote: (id: string) => void,
 ) {
   const panel = $('#overview'),
+    cancel = $('#close-stack'),
     spread = $('#spread'),
     fallback = $('#fallback');
   const article = $('article', stage);
-  const [prev, choose, next, cancel] = panel.querySelectorAll('button');
+  const [prev, choose, next] = panel.querySelectorAll('button');
   let cards: Preview[] = [],
     active = 0,
     sign = 1,
@@ -25,7 +26,14 @@ export function createOverview(
     raised: number[] = [];
   let state: 'reading' | 'opening' | 'open' | 'closing' = 'reading',
     frame = 0;
-  let press: { id: number; x: number; y: number; index: number | undefined } | null = null;
+  let press: {
+    id: number;
+    x: number;
+    y: number;
+    start: number;
+    index: number | undefined;
+    dragging: boolean;
+  } | null = null;
   // Finish an open list in HTML if the optional renderer arrives mid-selection.
   const plate = () => (fallback.hidden && stage.classList.contains('rendered') ? getPlate() : null);
   const ready = () => state === 'open';
@@ -50,8 +58,7 @@ export function createOverview(
     }
     frame = requestAnimationFrame(tick);
   }
-  function preview(i: number, immediate = false) {
-    if (i < 0 || i >= cards.length) return;
+  function describe(i: number) {
     active = i;
     const item = cards[i];
     $('.preview .meta').textContent =
@@ -63,6 +70,10 @@ export function createOverview(
     next.disabled = i === (sign === 1 ? cards.length - 1 : 0);
     for (const button of fallback.children) button.removeAttribute('aria-current');
     fallback.children[i]?.setAttribute('aria-current', 'true');
+  }
+  function preview(i: number, immediate = false) {
+    if (i < 0 || i >= cards.length) return;
+    describe(i);
     const target = cards.map((_, n) => Number(n === i));
     if (immediate) {
       raised = target;
@@ -78,15 +89,27 @@ export function createOverview(
       pose(1);
     });
   }
+  // Keep the pack in place while switching between the reading and spread layouts.
+  function layout(mode: 'stack' | 'list' | 'closing') {
+    const top = stage.getBoundingClientRect().top;
+    document.documentElement.dataset.browse = mode;
+    const shift = top - stage.getBoundingClientRect().top;
+    if (shift && !reduce.matches) {
+      stage.animate([{ translate: `0 ${shift}px` }, { translate: '0 0' }], {
+        duration: TURN_MS,
+        easing: 'ease-in-out',
+      });
+    }
+  }
   function clear() {
     cancelAnimationFrame(frame);
     state = 'reading';
     press = null;
-    panel.hidden = fallback.hidden = true;
+    panel.hidden = cancel.hidden = fallback.hidden = true;
     fallback.replaceChildren();
     delete document.documentElement.dataset.browse;
     article.inert = false;
-    stage.classList.remove('pick');
+    stage.classList.remove('pick', 'panning');
     spread.setAttribute('aria-expanded', 'false');
     progress = 0;
     getPlate()?.pose(0, 1, 0, []);
@@ -96,11 +119,12 @@ export function createOverview(
     state = 'closing';
     const changed = i !== cards.length - 1;
     const start = progress;
-    panel.hidden = true;
-    stage.classList.remove('pick');
+    panel.hidden = cancel.hidden = true;
+    stage.classList.remove('pick', 'panning');
+    if (plate()) layout('closing');
     let moved = false;
     animate(
-      changed ? 1130 : 720,
+      TURN_MS,
       (t) => {
         if (!changed) {
           pose(start * (1 - smooth(t)));
@@ -145,16 +169,16 @@ export function createOverview(
     next.setAttribute('aria-label', sign === 1 ? 'Next card' : 'Previous card');
     state = 'opening';
     article.inert = true;
-    document.documentElement.dataset.browse = 'true';
+    layout(plate() ? 'stack' : 'list');
     spread.setAttribute('aria-expanded', 'true');
     if (!plate()) useFallback();
     preview(cards.length - 1, true);
     animate(
-      OPEN_MS,
+      TURN_MS,
       (t) => pose(t),
       () => {
         state = 'open';
-        panel.hidden = false;
+        panel.hidden = cancel.hidden = false;
         choose.focus({ preventScroll: true });
       },
     );
@@ -162,8 +186,37 @@ export function createOverview(
   function hit(e: PointerEvent) {
     return plate()?.pick(e.clientX, e.clientY);
   }
+  function drag(e: PointerEvent) {
+    if (!press || press.id !== e.pointerId) return;
+    const dx = e.clientX - press.x;
+    if (!press.dragging) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - press.y)) return;
+      cancelAnimationFrame(frame);
+      press.dragging = true;
+      stage.classList.add('panning');
+    }
+    const stride = plate()?.stride;
+    if (!stride) return;
+    const position = press.start - (dx * sign) / stride;
+    pan = Math.max(0, Math.min(cards.length - 1, position));
+    const nearest = Math.round(pan);
+    if (nearest !== active) describe(nearest);
+    raised = cards.map((_, i) => Math.max(0, 1 - Math.abs(i - pan)));
+    pose(1);
+  }
+  function release() {
+    const dragging = press?.dragging;
+    press = null;
+    stage.classList.remove('panning');
+    if (dragging && ready()) preview(Math.round(pan));
+  }
   stage.addEventListener('pointermove', (e) => {
-    if (!ready() || press || e.pointerType === 'touch') return;
+    if (!ready()) return;
+    if (press) {
+      drag(e);
+      return;
+    }
+    if (e.pointerType === 'touch' || innerWidth <= 760) return;
     const i = hit(e);
     stage.classList.toggle('pick', i !== undefined);
     if (i !== undefined && i !== active) preview(i);
@@ -171,16 +224,24 @@ export function createOverview(
   stage.addEventListener('pointerdown', (e) => {
     if (!ready() || !e.isPrimary || e.button !== 0) return;
     stage.setPointerCapture(e.pointerId);
-    press = { id: e.pointerId, x: e.clientX, y: e.clientY, index: hit(e) };
+    press = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      start: pan,
+      index: hit(e),
+      dragging: false,
+    };
   });
   stage.addEventListener('pointerup', (e) => {
     if (!ready() || press?.id !== e.pointerId) return;
-    const dx = e.clientX - press.x;
-    if (Math.abs(dx) > 34) preview(active - Math.sign(dx) * sign);
-    else if (press.index !== undefined && Math.abs(e.clientY - press.y) < 16) close(press.index);
-    press = null;
+    drag(e);
+    const { index, dragging, x, y } = press;
+    release();
+    if (!dragging && index !== undefined && Math.hypot(e.clientX - x, e.clientY - y) < 12)
+      close(index);
   });
-  stage.addEventListener('lostpointercapture', () => (press = null));
+  stage.addEventListener('lostpointercapture', release);
   $<HTMLCanvasElement>('canvas', stage).addEventListener('webglcontextlost', () => {
     if (state !== 'reading') clear();
   });

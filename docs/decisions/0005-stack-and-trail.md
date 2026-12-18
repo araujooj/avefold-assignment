@@ -1,22 +1,22 @@
-# ADR 0005 — Keep card order and reading history separate
+# ADR 0005 — Share one memory order across the stack and trail
 
-Implemented in the second card study · [Discovery question 10](../discovery/01-positioning.md)
+Updated in the fourth card study · [Discovery question 10](../discovery/01-positioning.md)
 
 ## Context
 
-Readers want to revisit a physical sheet without discarding other sheets. They also need to retrace their path to a particular visit, including a repeated visit to the same note.
+Readers can follow a link to a familiar memory, bring a sheet to the front or retrace an earlier visit. The trail used to show every visit while the stack showed one sheet per memory. This gave the same collection two different counts.
 
 ## Decision
 
-The chronological trail records every visit. An ordered JavaScript Set holds the unique memory IDs from the bottom sheet to the front. [The shared implementation](../../src/lib/stack/memories.ts) saves arrays in browser history and rebuilds the Set from the trail on restore. This also handles earlier snapshots with duplicates.
+[The memory store](../../src/lib/stack/memories.ts) saves only the sequence of visits in each browser history entry. It replays that sequence into an ordered Set, moving each visited ID to the end. The resulting snapshot drives the card counter, stack depth, Three.js sheets, fallback list, trail dots, rows and current marker. The Astro site and standalone study use the same store.
 
-- Following a link adds a visit. A new memory adds a sheet. Revisiting a memory removes its ID from the Set and adds it back at the front of the pack.
-- Choosing an earlier sheet in the stack moves the existing sheet to the front and records a visit. Selecting the front card simply folds the stack back together.
-- Back, Forward and selecting an entry in the trail restore the saved pair of lists. They never manufacture a visit.
+- Following a link or bringing a sheet forward records a visit. Only a new ID increases the count.
+- Selecting a trail row returns to the last visit to that ID. Its row number can differ from its position in browser history.
+- Back and Forward restore the snapshot for that point in the visit sequence. Older entries can contain a redundant deck, which the store ignores.
 
 ## Consequences
 
-After reading Profile → VectorVest → Niv, promoting Profile leaves three cards in the order VectorVest → Niv → Profile and four visits in the trail. Back restores the previous stack with Niv at the front.
+After Profile → VectorVest → Niv → VectorVest, both views show Profile → Niv → VectorVest. Selecting Profile moves back three visits. Pressing Back from the original four-visit sequence moves back one visit and restores Profile → VectorVest → Niv.
 
 ## Revision for study 03
 
@@ -24,6 +24,4 @@ The physical demonstration made the edge of the pack a distinct part of the inte
 
 ## Revision for study 04
 
-Repeated visits used to add physical copies of the same memory. Gabriel chose a unique sheet per memory, keeping the visit history intact. After Profile → VectorVest → Niv → VectorVest, the deck reads Profile → Niv → VectorVest and the trail retains all four visits.
-
-A sideways drag now tilts the pack until release, when a fixed 960 ms animation takes over. This gives fast and slow gestures the same edge-on pause. Each sheet is twice as thick as in study 03. Reduced motion skips the turn.
+A sideways drag now tilts the pack until release, when a fixed 450 ms animation takes over. Fast and slow gestures share the same edge-on pause. The return turn uses the same duration whether the reader keeps the current sheet or promotes another one. Each sheet is twice as thick as in study 03. Reduced motion skips the turn.

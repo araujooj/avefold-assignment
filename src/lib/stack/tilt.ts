@@ -57,7 +57,7 @@ export function enableTilt(
       reduce.matches ||
       !e.isPrimary ||
       e.button !== 0 ||
-      e.target.closest('a,button') ||
+      e.target.closest('a,button,.skills') ||
       (e.pointerType === 'mouse' && e.target.closest('#content'))
     )
       return;

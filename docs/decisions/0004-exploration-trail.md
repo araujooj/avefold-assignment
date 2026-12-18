@@ -10,7 +10,7 @@ Gabriel writes links between ideas. Two people can reach the same note through d
 
 Keep the authored connections in [Markdown](0002-connected-markdown.md). Track each visitor’s ordered sequence of cards separately in the browser. The first release lets readers inspect their trail and return to an earlier step. This is the assignment’s additional feature.
 
-The trail represents visits, so opening the same note twice through different links can produce two distinct steps. Returning to an earlier step moves the reader to that occurrence. It should never create an extra visit just because the reader went back.
+The [shared order](0005-stack-and-trail.md) gives each memory one row. Selecting it returns to its most recent visit. Browser Back and Forward still move through individual visits.
 
 ## Consequences
 
@@ -19,5 +19,5 @@ The same note can appear in many trails without duplicating its content. Readers
 ## Scenarios to test during implementation
 
 - Compare **Profile → Niv** with **Profile → VectorVest → Niv**. Both show the same Niv story with different trails.
-- Follow **Profile → VectorVest → Connected writing → Niv → VectorVest**. Select the earlier VectorVest entry. Back should now lead to Profile.
+- Follow **Profile → VectorVest → Connected writing → Niv → VectorVest**. Check that VectorVest appears once, at the end. Select Connected writing. Back should now lead to VectorVest.
 - Open the trail by keyboard or touch, identify the current step by name and return to an earlier card. Verify that the browser’s Back action agrees with the card’s Back control.

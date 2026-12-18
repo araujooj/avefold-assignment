@@ -4,17 +4,18 @@ interface Props { memory: Memory }
 const { memory } = Astro.props;
 ---
 <h1 tabindex="-1">{memory.title}</h1>
-{memory.id === 'index' ? (
+{memory.details ? (
   <>
     <p class="role">{role}</p>
-    <div class="skills">
-      {memory.skills.map((skill, index) => (
-        <a href={skill.href}>
-          <span class="meta">0{index + 1}</span>
-          {skill.text}
+    <p class="bio" set:html={memory.details.bio} />
+    <nav class="skills" aria-label="Technical skills">
+      {memory.details.skills.map((skill) => (
+        <a href={skill.href} aria-label={skill.name} title={skill.title}>
+          <svg class="icon" aria-hidden="true"><use href={skill.icon}/></svg>
+          {skill.label}
           <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
       ))}
-    </div>
+    </nav>
   </>
 ) : <Fragment set:html={memory.body} />}

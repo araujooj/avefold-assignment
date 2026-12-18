@@ -26,6 +26,7 @@
 <header>
   <a class="brand" aria-label="Profile" href="#index"><svg aria-hidden="true" viewBox="0 0 46 38"><use href="#layers"/></svg></a>
   {{theme}}
+  <button id="close-stack" aria-controls="overview" hidden class="icon-btn" aria-label="Close stack"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
 </header>
 <main>
   <div class="deck">
@@ -36,7 +37,7 @@
       <div class="strip meta">
         <span class="record"><i></i><span id="record"></span></span>
         <span class="punch" aria-hidden="true"></span>
-        <span id="location"></span>
+        <span class="place"><span id="location"></span><span class="flag" aria-hidden="true">🇧🇷</span></span>
       </div>
       <div class="middle">
         <figure aria-label="Illustration">
@@ -81,7 +82,6 @@
       <button class="icon-btn" aria-label="Previous card"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
       <button id="choose" class="action primary"></button>
       <button class="icon-btn" aria-label="Next card"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-      <button class="icon-btn" aria-label="Close stack"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
     </div>
   </section>
 </main>

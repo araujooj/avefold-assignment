@@ -17,12 +17,12 @@ export default function ThemePicker() {
     <RadioGroup aria-label="Color theme" value={theme} onValueChange={select}
       className="themes flex rounded-md bg-track p-1">
       {['Light', 'Dark'].map(label => (
-        <Radio.Root key={label} value={label.toLowerCase()}
-          className="flex min-h-11 min-w-16 cursor-pointer items-center justify-center gap-1.5 rounded-sm text-[13px] font-medium text-muted transition-colors hover:text-ink data-checked:bg-sheet data-checked:text-ink data-checked:shadow-sm sm:min-w-21 sm:text-sm">
+        <Radio.Root key={label} value={label.toLowerCase()} aria-label={label}
+          className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-sm text-[13px] font-medium text-muted transition-colors hover:text-ink data-checked:bg-sheet data-checked:text-ink data-checked:shadow-sm min-[761px]:min-w-21 min-[761px]:text-sm">
           <svg className="icon text-accent" aria-hidden="true">
             <use href={label === 'Light' ? '#sun' : '#moon'} />
           </svg>
-          {label}
+          <span className="hidden min-[761px]:inline">{label}</span>
         </Radio.Root>
       ))}
     </RadioGroup>

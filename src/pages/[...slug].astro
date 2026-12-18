@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Symbols from '../components/Symbols.astro';
 import ReadingFace from '../components/ReadingFace.astro';
 import Trail from '../components/Trail';
+import { memorySnapshot } from '../lib/stack/memories';
 import ThemePicker from '../components/ThemePicker';
 import { memories, profile, city, role, type Memory } from '../lib/memories';
 
@@ -16,6 +17,7 @@ export function getStaticPaths() {
 interface Props { memory: Memory }
 const { memory } = Astro.props;
 const home = memory.id === 'index';
+const initial = memorySnapshot([memory.id]);
 const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
 ---
 <!doctype html>
@@ -51,6 +53,7 @@ const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
 <header>
   <a class="brand" aria-label="Profile" href="/"><svg aria-hidden="true" viewBox="0 0 46 38"><use href="#layers"/></svg></a>
   <ThemePicker client:load />
+  <button id="close-stack" aria-controls="overview" hidden class="icon-btn" aria-label="Close stack"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
 </header>
 <main>
   <div class="deck">
@@ -61,7 +64,7 @@ const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
       <div class="strip meta">
         <span class="record"><i></i><span id="record">MX–{memory.code} / {memory.name}</span></span>
         <span class="punch" aria-hidden="true"></span>
-        <span id="location" data-city={city}>{home ? city : "Memory 01"}</span>
+        <span class="place"><span id="location" data-city={city}>{home ? city : "Memory " + initial.count}</span><span class="flag" aria-hidden="true">🇧🇷</span></span>
       </div>
       <div class="middle">
         <figure aria-hidden="true">
@@ -73,7 +76,7 @@ const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
         <div id="content"><ReadingFace memory={memory} /></div>
       </div>
       <div class="bottom">
-        <Trail client:load initial={memory.id} names={names} />
+        <Trail client:load initial={initial} names={names} />
         <svg class="contacts" aria-hidden="true" viewBox="0 0 340 48" fill="none" stroke="currentColor" stroke-width="1.25">
           <path d="M6 8h61l16 16h89l19-19h45l12 12h46M30 23h42l9 9h94l20-20h37l12 12h80M85 40h94l20-20h28l12 12h63M195 34l9-9h18l15 15h33"/>
           <circle cx="6" cy="8" r="3"/><circle cx="30" cy="23" r="3"/><circle cx="85" cy="40" r="3"/><circle cx="294" cy="17" r="3"/><circle cx="324" cy="24" r="3"/><circle cx="302" cy="32" r="3"/><circle cx="270" cy="40" r="3"/>
@@ -92,7 +95,7 @@ const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
     <span class="hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8-4 4 4 4m14-8 4 4-4 4M1 12h22"/></svg><span>Drag to tilt</span></span>
     <button id="spread" aria-expanded="false" aria-controls="overview">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-      View stack <span class="count meta">01</span>
+      View stack <span class="count meta">{initial.count}</span>
     </button>
   </div>
   <section id="overview" aria-label="Memory stack" hidden>
@@ -103,7 +106,6 @@ const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
       <button class="icon-btn" aria-label="Previous card"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
       <button id="choose" class="action primary"></button>
       <button class="icon-btn" aria-label="Next card"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-      <button class="icon-btn" aria-label="Close stack"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
     </div>
   </section>
 </main>

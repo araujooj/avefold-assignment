@@ -16,7 +16,7 @@ The card combines electronic paper, a research prototype and archival markings. 
 
 ### Proposed visual rules
 
-Keep the silhouette, type hierarchy and positions of the theme switch and trail controls stable at each screen size. Preserve the reader’s chosen light or dark mode across memories. The trail always describes the route the reader took.
+Keep the silhouette, type hierarchy and positions of the theme switch and trail controls stable at each screen size. Preserve the reader’s chosen light or dark mode across memories. The trail shows each memory once, ordered by last visit.
 
 Give each story a small illustration in the same area of the card. Try one continuous line that changes meaning with the story.
 
@@ -34,7 +34,7 @@ The profile is the first sheet. Gabriel’s name, role and three linked skills a
 
 1. Select **Domain-driven design**. A second sheet slides into the foreground. The first remains visible as a narrow edge. A second dot lights up beside **VectorVest**.
 2. Follow **built Niv** in the VectorVest note. A third dot appears beside **Niv**. Open Niv directly from the profile instead and there are only two dots. The path belongs to the reader.
-3. Select **Trail** to see the visited titles in order. Choose a title to return to that point. Keep **Back** and **Profile** available even when the trail grows long.
+3. Select **Trail** to see the visited titles in stack order. Choose a title to return to its latest visit. Keep **Back** and **Profile** available even when the trail grows long.
 
 The dots are a visual cue. Named HTML links carry the interaction for keyboard, touch and screen reader users. With reduced motion, update the sheet and dots immediately. With a long trail, show the current title and a count on the card, with the full list available through **Trail**.
 

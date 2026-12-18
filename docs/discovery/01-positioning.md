@@ -93,4 +93,4 @@ Gabriel demonstrated rotating a real pack to inspect its edges, pulling a card f
 
 ## 12. What changed after trying the stack?
 
-Gabriel found that a quick drag made the turn too fast to follow. Study 04 keeps the tilt under direct control and gives the turn a fixed duration. He also requested thicker cards and one sheet per memory. The chronological trail still records each visit. The profile now uses Gabriel’s own portrait in both lighting states.
+Gabriel found that a quick drag made the turn too fast to follow. Study 04 keeps the tilt under direct control and gives the turn a fixed duration. He also requested thicker cards and one sheet per memory. After seeing repeated rows in the trail, Gabriel asked for a single source of truth. The trail and stack now show the same unique memories, and browser history retains each visit. The profile now uses Gabriel’s own portrait in both lighting states.

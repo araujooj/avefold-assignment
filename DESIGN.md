@@ -70,6 +70,14 @@ The dark images use separate SVG filters. Study 01 maps the density of the blue 
 | Project note | Dark title and cobalt disclosure mark | Light title and ice-blue disclosure mark | Native disclosure opens inline. The plus changes to a minus. |
 | Swatch | Day palette | Night palette | Copies the currently displayed hex code and announces the result. |
 
+### Mobile profile
+
+At 760px and below, the theme controls show the sun and moon icons with 44px touch targets. Keep their Light and Dark labels available to screen readers.
+
+The [skill row](src/lib/skill-rail.ts) extends to the edges of the card. Let the neighboring pills peek into view and snap the selected pill to the center on swipe. The row loops in either direction. Keep only one copy of each link in the tab order and accessibility tree. Swiping this row leaves the 3D stack still.
+
+In the open 3D stack, each horizontal drag moves the sheets with the finger. The nearest sheet rises and updates the preview. Release snaps the sheet to the center. Place the controls 24px below the scaled spread and the preview below the controls so its length never moves the buttons.
+
 ### Motion and access
 
 Use 180 ms for control feedback. Reveal the circuit layer over about 450 ms. Keep text still during material changes. Honor reduced motion with an immediate state change. Preserve an explicit focus outline and native keyboard behavior. Keep the reading surface and all controls usable independently of the future 3D renderer.

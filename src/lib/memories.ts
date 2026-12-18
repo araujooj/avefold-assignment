@@ -1,4 +1,5 @@
 import { marked, type Tokens } from 'marked';
+import { readProfile } from './profile.ts';
 
 // Keep presentation out of the Markdown. Codes are stable across file renames.
 const labels: Record<string, [string, string, string]> = {
@@ -35,19 +36,13 @@ export const memories = Object.entries(sources).map(([path, source]) => {
   marked.walkTokens(tokens, token => {
     if (token.type === 'link') token.href = resolveLink(token.href);
   });
-  const list = tokens.find((t): t is Tokens.List => t.type === 'list');
-  const skills = list?.items.map(item => {
-    const text = item.tokens.find((t): t is Tokens.Text => t.type === 'text');
-    const link = text?.tokens?.find((t): t is Tokens.Link => t.type === 'link');
-    if (link?.type !== 'link') throw new Error('Each skill needs a linked memory');
-    return { text: link.text, href: link.href };
-  }) ?? [];
   return {
     id, name, code, art, url: resolveLink(id + '.md'), title: heading.text,
-    body: marked.parser(tokens), skills, intro: intro.text,
+    body: marked.parser(tokens), intro: intro.text,
+    details: id === 'index' ? readProfile(tokens) : undefined,
   };
 });
 export type Memory = (typeof memories)[number];
 export const profile = memories.find(m => m.id === 'index')!;
-if (profile?.skills.length !== 3) throw new Error('The profile needs three linked skills');
-export const [role, city] = profile.intro.split(' · ');
+if (!profile?.details) throw new Error('Missing profile');
+export const { role, city } = profile.details;
