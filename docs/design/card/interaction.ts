@@ -1,3 +1,7 @@
+import { catalog } from '../../../src/lib/catalog.ts';
+import { companyImages, type CompanyArt } from '../../../src/lib/stack/artwork.ts';
+declare const COMPANIES: Record<string, CompanyArt>;
+const companies = COMPANIES;
 import { mountGradientASCII } from '../../../src/lib/gradient-ascii.ts';
 import { mountSkillRail } from '../../../src/lib/skill-rail.ts';
 import { $ } from '../../../src/lib/dom.ts';
@@ -22,20 +26,6 @@ const root = document.documentElement;
 const stage = $('.stage');
 const modal = $<HTMLDialogElement>('dialog');
 const { role, city } = profile;
-const names: Record<string, string> = {
-  index: 'Profile',
-  niv: 'Niv',
-  vectorvest: 'VectorVest',
-  bundleiq: 'bundleIQ',
-  'connected-writing': 'Connected writing',
-};
-const art: Record<string, string> = {
-  index: 'head',
-  niv: 'film',
-  vectorvest: 'paper',
-  bundleiq: 'sky',
-  'connected-writing': 'weave',
-};
 const pad = (n: number) => String(n).padStart(2, '0');
 const isNote = (id: string) => Object.hasOwn(notes, id);
 const icon = (href: string) => `<svg class="icon" aria-hidden="true"><use href="${href}"/></svg>`;
@@ -55,7 +45,7 @@ const overview = createOverview(
 );
 const summaries: Record<string, string> = {};
 function sheet(id: string) {
-  return { id, name: names[id], art: art[id], code: pad(Object.keys(names).indexOf(id) + 1) };
+  return { id, ...catalog[id], company: companies[id] };
 }
 function showStack(direction = 1) {
   const cards = getMemories().ids.map((id) => {
@@ -75,11 +65,12 @@ function render(moveFocus = true) {
   const note = notes[id],
     home = id === 'index';
   stage.classList.toggle('note', !home);
-  stage.dataset.study = art[id];
+  stage.dataset.study = catalog[id].art;
+  $('.graphic', stage).innerHTML = companyImages(companies[id]);
   plate?.setDeck(ids.map(sheet));
   $('.deck').style.setProperty('--depth', String(depth));
   $('#spread .count').textContent = count;
-  $('#record').textContent = 'MX–' + pad(Object.keys(names).indexOf(id) + 1) + ' / ' + names[id];
+  $('#record').textContent = 'MX–' + catalog[id].code + ' / ' + catalog[id].name;
   $('#location').textContent = home ? city : 'Memory ' + count;
   const body = home
     ? `<p class="role">${role}</p><p class="bio">${profile.bio}</p>
@@ -135,7 +126,7 @@ $('#trail').onclick = () => {
     ...ids.map((id, i) => {
       const item = document.createElement('li');
       const btn = document.createElement('button');
-      btn.innerHTML = '<span class="meta">' + pad(i + 1) + '</span>' + names[id];
+      btn.innerHTML = '<span class="meta">' + pad(i + 1) + '</span>' + catalog[id].name;
       if (id === current) {
         btn.setAttribute('aria-current', 'step');
         const label = document.createElement('span');

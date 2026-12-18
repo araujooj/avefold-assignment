@@ -1,3 +1,4 @@
+import { companyDrawing, companyIds } from '../../../src/lib/figures.ts';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { build } from 'esbuild';
 import { marked } from 'marked';
@@ -33,6 +34,32 @@ const css =
       'url(data:' + mime + ';base64,' + readFileSync(file(base + name)).toString('base64') + ')'
     );
   });
+const companyFolder = '../../../src/assets/companies/';
+const assets = readdirSync(file(companyFolder));
+const companies = Object.fromEntries(
+  companyIds.map((id) => {
+    const asset = assets.find((name) => name.startsWith(id + '.'));
+    if (!asset) throw new Error('Missing logo for ' + id);
+    const mime = asset.endsWith('.svg')
+      ? 'svg+xml'
+      : asset.endsWith('.jpg')
+        ? 'jpeg'
+        : asset.endsWith('.ico')
+          ? 'x-icon'
+          : 'png';
+    return [
+      id,
+      {
+        logo:
+          'data:image/' +
+          mime +
+          ';base64,' +
+          readFileSync(file(companyFolder + asset)).toString('base64'),
+        drawing: 'data:image/svg+xml,' + encodeURIComponent(companyDrawing(id)),
+      },
+    ];
+  }),
+);
 const content = '../../../content/';
 const notes: Record<string, { title: string; body: string }> = {};
 for (const name of readdirSync(file(content)).filter((n) => n.endsWith('.md'))) {
@@ -50,7 +77,11 @@ const compiled = await build({
   write: false,
   minify: true,
   target: 'es2022',
-  define: { NOTES: JSON.stringify(notes), PROFILE: JSON.stringify(profile) },
+  define: {
+    COMPANIES: JSON.stringify(companies),
+    NOTES: JSON.stringify(notes),
+    PROFILE: JSON.stringify(profile),
+  },
 });
 const licenses = fonts
   .map((f) => read(board + 'assets/' + f + '.LICENSE'))

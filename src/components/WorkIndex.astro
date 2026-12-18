@@ -1,0 +1,40 @@
+---
+import { profile } from '../lib/memories';
+import WorkPrint from './WorkPrint.astro';
+import '../styles/work.css';
+
+const jobs = profile.details?.experience;
+if (!jobs?.length) throw new Error('Expected a work index table in content/index.md');
+---
+<section id="work" aria-labelledby="work-title">
+  <div class="work-index">
+    <div class="work-heading">
+      <h2 id="work-title" tabindex="-1">Work index<span>.</span></h2>
+      <a href="#summary" class="back-to-card">
+        <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>Back to card
+      </a>
+    </div>
+    <nav aria-label="Career timeline">
+      {jobs.map(job => (
+        <a href={'#work-' + job.id}>
+          <span>{job.company}</span>
+          <span class="meta">{job.period}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+  <div class="work-entries">
+    {jobs.map((job, i) => (
+      <section id={'work-' + job.id} tabindex="-1" aria-labelledby={'role-' + job.id}>
+        <WorkPrint id={job.id} number={String(i + 1).padStart(2,'0')} company={job.artwork} />
+        <div class="work-period meta">{job.period}</div>
+        <h3 id={'role-' + job.id}>{job.company}</h3>
+        <p class="work-role">{job.role}</p>
+        <p class="outcome">{job.outcome}</p>
+        <a href={job.story.href} class="story-link">{job.story.title}
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </section>
+    ))}
+  </div>
+</section>

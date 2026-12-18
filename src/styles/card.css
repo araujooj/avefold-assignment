@@ -1,7 +1,7 @@
 :root{
   --desk:#e8e8e1;--grid:#6e745028;--edge:#001078;--cast:#3a402b38;--surface:#faf8ef;
   --portrait:url(../assets/gabriel.webp);
-  --art:url(../../docs/design/board/assets/studies.webp);--perspective:1450px;
+  --perspective:1450px;
 }
 :root[data-theme=dark]{
   --desk:#040918;--grid:#86a8ff22;--edge:#295ff5;--cast:#020414aa;--surface:#0d1835;
@@ -39,7 +39,7 @@ header{position:relative;z-index:3;padding:26px 0}
   .contact span{transition:max-width 280ms var(--ease),padding 280ms var(--ease),transform 280ms var(--ease),opacity 180ms}
 }
 .themes{border:1px solid var(--rule)}
-main{flex:1;display:flex;justify-content:center;align-items:center;flex-direction:column;padding:48px 0 10px;overflow-x:clip}
+.reader{flex:1;display:flex;justify-content:center;align-items:center;flex-direction:column;padding:48px 0 10px;overflow-x:clip}
 .deck{width:min(86vw,850px);position:relative;isolation:isolate}
 .stage{position:relative;touch-action:pan-y;cursor:grab;isolation:isolate}
 .stage.dragging{cursor:grabbing}
@@ -63,7 +63,7 @@ article{position:relative;transform:var(--pose);padding:0 4%;border-radius:14px;
 .middle{display:grid;grid-template-columns:42% 1fr;gap:5.5%;align-items:center;padding:30px 0;position:relative}
 figure{position:relative;margin:0;aspect-ratio:1}
 .graphic{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#efdfc8}
-.graphic::before{content:'';position:absolute;inset:0;background:var(--art) var(--x,0%) var(--y,0%)/201% 201%;transition:filter .3s}
+.graphic::before{content:'';position:absolute;inset:0;transition:filter .3s}
 .brackets{position:absolute;inset:-5px;pointer-events:none;--line:linear-gradient(var(--accent),var(--accent));
   background:var(--line) left top,var(--line) left top,var(--line) right top,var(--line) right top,var(--line) left bottom,var(--line) left bottom,var(--line) right bottom,var(--line) right bottom;
   background-repeat:no-repeat;background-size:10px 1px,1px 10px}
@@ -71,10 +71,27 @@ figure{position:relative;margin:0;aspect-ratio:1}
   background:var(--portrait) center/cover no-repeat;
 }
 [data-theme=dark] [data-study=head] .graphic::before{filter:url(#blueprint)}
-[data-study=paper]{--x:100%}
-[data-theme=dark] [data-study=paper] .graphic::before{filter:url(#paper-scan)}
-[data-study=film]{--y:100%}
-[data-study=sky]{--x:100%;--y:100%}
+.work-print,.graphic:has(.company-drawing){
+  isolation:isolate;color:var(--accent);--stock:color-mix(in srgb,var(--accent) 6%,var(--paper));
+  background:radial-gradient(circle,color-mix(in srgb,currentColor 18%,transparent) .7px,transparent .95px) center/12px 12px,var(--stock)
+}
+.work-print{position:relative}
+.company-drawing{
+  width:100%;height:auto;display:block;opacity:.47;
+  mask-image:radial-gradient(circle closest-side,transparent 29%,#000 82%)
+}
+.graphic .company-drawing{height:100%;object-fit:cover}
+.company-logo{
+  position:absolute;inset:0;margin:auto;width:clamp(48px,13%,86px);height:auto;aspect-ratio:1;
+  object-fit:contain;border-radius:20%
+}
+#work-niv .company-logo{width:clamp(62px,17%,110px)}
+[data-theme=dark] .company-drawing{filter:invert(1) hue-rotate(180deg)}
+[data-theme=dark] :is(#work-niv,[data-study=documents]) .company-logo{filter:invert(1)}
+@media(min-width:761px){
+  .graphic .company-logo{width:30%}
+  [data-study=documents] .graphic .company-logo{width:39%}
+}
 #content{min-width:0;cursor:auto}
 .stage.dragging{user-select:none}
 h1,h2{font:600 clamp(34px,4.35vw,46px)/1.08 var(--display);letter-spacing:-.035em;margin:0;text-wrap:balance}
@@ -133,13 +150,18 @@ ol button[aria-current],ol button:hover{color:var(--accent)}
   .repository{margin-right:8px}
   .repository span{display:none}
   .contact{right:4%}
-  main{padding:20px 0}
+  .reader{padding:20px 0}
   .deck{width:min(90vw,460px)}
   .brand{font-size:23px;gap:5px}.brand svg{width:29px}
   .themes label{font-size:0;min-width:var(--tap);min-height:var(--tap);gap:0}
   .middle{grid-template-columns:minmax(0,1fr);gap:22px;padding:20px 0 10px}
   figure{width:min(55%,206px);margin:auto}
-  .note figure{display:none}
+  .note figure{width:100%;aspect-ratio:600/260}
+  .note[data-study=weave] figure{display:none}
+  [data-study=documents] .graphic .company-logo{width:clamp(60px,17%,86px)}
+  .note .strip{letter-spacing:.02em}
+  .note .record{gap:5px}
+  .note .record i{width:16px}
   article{padding:0 6%}
   .strip{min-height:51px;font-size:9px;padding-right:3%}.punch{display:none}
   h1{font-size:clamp(26px,7.4vw,40px);text-align:center}
@@ -161,6 +183,8 @@ ol button[aria-current],ol button:hover{color:var(--accent)}
   .bottom{min-height:56px}.barcode{width:75px;height:21px}
   #trail,#home,#back{font-size:13px;gap:6px}.actions{gap:10px}
   .note .marks,.contacts{display:none}
+  /* Keep Profile clear of the fixed mail shortcut as the card scrolls past it. */
+  .note .actions{padding-right:max(0px,52px - 6.4vw)}
   .tools{margin-top:28px}
   footer.meta{font-size:9px;gap:8px;padding-right:58px}
 }
@@ -170,6 +194,7 @@ ol button[aria-current],ol button:hover{color:var(--accent)}
   footer .scale{display:none}
 }
 @media(max-width:365px){
+  .note #back svg{display:none}
   .strip{letter-spacing:.025em;padding-right:1%}
   .record{gap:6px}.record i{width:17px}
 }
@@ -200,7 +225,7 @@ body:has(.gradient-ascii-canvas[data-ready]){background:radial-gradient(ellipse 
 .echo .bottom{visibility:hidden}
 .echo .middle>div{min-width:0}
 .stage{z-index:1}
-.ink-line{position:absolute;inset:0;background:var(--art) var(--x,0%) var(--y,0%)/201% 201%;pointer-events:none;filter:grayscale(.75) contrast(1.4)}
+.ink-line{position:absolute;inset:0;background:var(--stock);pointer-events:none;filter:grayscale(.75) contrast(1.4)}
 [data-theme=dark] .ink-line{filter:url(#blueprint)}
 
 html:has(dialog[open]){overflow:hidden}
@@ -252,7 +277,7 @@ html:has(dialog[open]){overflow:hidden}
 /* Reserve the scaled height of the open pack and keep the canvas at its
    reading size so the same Three.js camera and touch coordinates still work. */
 @media(max-width:760px){
-  [data-browse=stack] main{overflow:clip}
+  [data-browse=stack] .reader{overflow:clip}
   [data-browse=stack] .deck{
     height:var(--spread-height);margin:calc(var(--spread-height) * .18) 0 24px;flex:none
   }

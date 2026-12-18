@@ -35,6 +35,7 @@ test('the static pages keep local and external Markdown links distinct', async (
   await expect(page.locator('.skills a')).toHaveCount(3);
   await page.getByRole('link', { name: /local-first/i }).click();
   await expect(page).toHaveURL(/\/niv\/$/);
+  await expect(page.locator('.stage .graphic > .company-logo')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Visit Niv' })).toHaveAttribute(
     'href',
     'https://niv.md',
@@ -72,16 +73,140 @@ test('project and contact shortcuts work across themes and viewport sizes', asyn
   await expect(label).toHaveCSS('opacity', '1');
   await page.keyboard.press('Tab');
   await expect(label).toHaveCSS('opacity', '0');
+  await expect(label).toHaveCSS('max-width', '0px');
   await page.setViewportSize({ width: 320, height: 568 });
   const mobile = (await contact.boundingBox())!;
   expect(mobile.width).toBe(44);
   expect(mobile.x + mobile.width).toBeCloseTo(320 * 0.96, 1);
   expect(568 - mobile.y - mobile.height).toBe(16);
-  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await page.locator('footer').evaluate((el) => el.scrollIntoView({ block: 'end' }));
   await expect(contact).toBeInViewport({ ratio: 1 });
   expect((await contact.boundingBox())!.y).toBe(mobile.y);
-  const city = (await page.locator('footer span:last-child').boundingBox())!;
-  expect(city.x + city.width).toBeLessThan(mobile.x);
+  const jump = (await page.locator('footer .work-jump').boundingBox())!;
+  expect(jump.x + jump.width).toBeLessThan(mobile.x);
+});
+
+test('the profile index follows reading position without adding visits', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const index = page.getByRole('navigation', { name: 'Career timeline' });
+  const current = index.locator('[aria-current=location]');
+  await expect(index.getByRole('link')).toHaveCount(7);
+  const logos = page.locator('.work-entries .company-logo');
+  await expect(logos).toHaveCount(7);
+  await expect
+    .poll(() =>
+      logos.evaluateAll((images) =>
+        images.every((image) => {
+          const print = image.closest('.work-print')!.getBoundingClientRect();
+          const mark = image.getBoundingClientRect();
+          return (
+            image instanceof HTMLImageElement &&
+            image.naturalWidth > 0 &&
+            Math.abs(mark.y + mark.height / 2 - print.y - print.height / 2) < 1 &&
+            Math.abs(mark.x + mark.width / 2 - print.x - print.width / 2) < 1
+          );
+        }),
+      ),
+    )
+    .toBe(true);
+  await page.locator('.work-jump').click();
+  await expect(current).toContainText('Niv');
+  await page.locator('#work-confi').evaluate((el) => el.scrollIntoView());
+  await expect(current).toContainText('Confi');
+  await expect(index).toBeInViewport({ ratio: 1 });
+  await index.getByRole('link', { name: /VectorVest/ }).click();
+  await expect(current).toContainText('VectorVest');
+  await expect(page.locator('#trail .count')).toHaveText('01');
+  const position = await page.evaluate(() => scrollY);
+  await page.getByRole('link', { name: 'How we documented decisions' }).click();
+  await expect(page).toHaveURL('/vectorvest/');
+  await expect(index).toBeHidden();
+  await expect(page.locator('#trail .count')).toHaveText('02');
+  await expect(page.locator('#content h1')).toBeInViewport();
+  await page.locator('#back').click();
+  await expect(page).toHaveURL('/');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(position);
+  await expect(current).toContainText('VectorVest');
+  await page.getByRole('link', { name: 'Back to card' }).click();
+  await expect(page.locator('#content h1')).toBeFocused();
+  await expect(page.locator('#spread')).toBeInViewport();
+  await expect(page.locator('#trail .count')).toHaveText('01');
+  expect(await page.evaluate(() => history.state.route)).toEqual(['index']);
+});
+
+test('every company opens its own illustrated memory from the work index', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const jobs = page.locator('.work-entries section');
+  await expect(jobs).toHaveCount(7);
+  for (const [i, job] of (await jobs.all()).entries()) {
+    if (i === 3) await page.setViewportSize({ width: 375, height: 812 });
+    const id = (await job.getAttribute('id'))!.replace(/^work-/, '');
+    const logo = await job.locator('.company-logo').getAttribute('src');
+    await job.locator('.story-link').click();
+    await expect(page).toHaveURL('/' + id + '/');
+    await expect(page.locator('#trail .count')).toHaveText('02');
+    const graphic = page.locator('.stage .graphic');
+    await expect(graphic.locator('> .company-drawing')).toHaveAttribute(
+      'src',
+      '/figures/' + id + '.svg',
+    );
+    await expect(graphic.locator('> .company-logo')).toHaveAttribute('src', logo!);
+    await expect
+      .poll(() =>
+        graphic.evaluate((element) => {
+          const frame = element.getBoundingClientRect();
+          const mark = element.querySelector('.company-logo')!.getBoundingClientRect();
+          return (
+            mark.width > 0 &&
+            Array.from(element.querySelectorAll('img')).every((img) => img.naturalWidth > 0) &&
+            Math.abs(mark.x + mark.width / 2 - frame.x - frame.width / 2) < 1 &&
+            Math.abs(mark.y + mark.height / 2 - frame.y - frame.height / 2) < 1
+          );
+        }),
+      )
+      .toBe(true);
+    await page.goBack();
+    await expect(page).toHaveURL('/');
+  }
+});
+
+test('linked company memories can be brought back from the stack', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/confi/');
+  await expect(page.locator('.stage.rendered')).toBeVisible();
+  await read(page, 'Sekr');
+  await read(page, 'Niv');
+  await page.locator('#spread').click();
+  await page.getByRole('button', { name: 'Previous card' }).click();
+  await page.locator('#choose').click();
+  await expect(page).toHaveURL('/sekr/');
+  await expect(page.locator('.stage .graphic > .company-drawing')).toHaveAttribute(
+    'src',
+    '/figures/sekr.svg',
+  );
+  await checkTrail(page, ['Confi', 'Niv', 'Sekr']);
+});
+
+test('mobile timeline reveals the active company and keeps the card within reach', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 }, hasTouch: true });
+  await page.goto('/');
+  await page.locator('.work-jump').tap();
+  await expect(page.locator('#work-title')).toBeInViewport();
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  const active = page.locator('#work [aria-current=location]');
+  await expect(active).toContainText('Unimble');
+  await expect(page.locator('#work-unimble')).toContainText('Apr 2019 – Mar 2020');
+  await expect(page.locator('#work-unimble')).toContainText('Junior Frontend Developer');
+  await expect(active).toBeInViewport({ ratio: 0.98 });
+  await expect(page.locator('.back-to-card')).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.locator('.back-to-card').tap();
+  await expect(page.locator('#content h1')).toBeInViewport();
+  await page.close();
 });
 
 test('ASCII background updates in place and stays still with reduced motion', async ({ page }) => {
@@ -101,34 +226,31 @@ test('ASCII background updates in place and stays still with reduced motion', as
   await page.getByRole('radio', { name: 'Light' }).click();
   await expect.poll(async () => (await sample()).equals(light)).toBe(true);
   await read(page, 'Local-first');
+  await expect(page.locator('.work-jump')).toBeHidden();
   expect(
     await original!.evaluate((node) => node === document.querySelector('.gradient-ascii-canvas')),
   ).toBe(true);
 });
 
-test('the grid and ASCII horizon stay at opposite ends of a longer page', async ({ page }) => {
+test('the ASCII horizon ends at the Work Index link and scrolls away with the card', async ({
+  page,
+}) => {
   await page.goto('/');
   const field = page.locator('.gradient-ascii-container');
   const grid = page.locator('.draft-grid');
   await expect(grid).toHaveCSS('pointer-events', 'none');
-  await expect(field).toBeInViewport();
-  // Simulate another section without adding placeholder content to the portfolio.
-  await page.locator('footer').evaluate((footer) => {
-    const section = document.createElement('section');
-    section.style.minHeight = '150vh';
-    footer.before(section);
-  });
   for (const width of [1280, 375]) {
     await page.setViewportSize({ width, height: 800 });
     await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(field).not.toBeInViewport();
+    await expect(field).toBeInViewport();
     await expect(grid).toBeInViewport();
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect(grid).not.toBeInViewport();
-    await expect(field).toBeInViewport({ ratio: 0.99 });
+    await expect(page.locator('footer .work-jump')).toHaveText('Work Index');
     const background = (await field.boundingBox())!;
     const footer = (await page.locator('footer').boundingBox())!;
     expect(Math.abs(background.y + background.height - footer.y - footer.height)).toBeLessThan(1);
+    await page.locator('#work').evaluate((el) => el.scrollIntoView());
+    await expect(grid).not.toBeInViewport();
+    await expect(field).not.toBeInViewport();
   }
 });
 

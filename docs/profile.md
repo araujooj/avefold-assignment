@@ -39,5 +39,12 @@ Source material comes from Gabriel’s supplied English résumé and [discovery 
 | May 2024 – Dec 2024 | Senior Full Stack Engineer, Sekr (Quave) | Delivered offline maps for areas with limited connectivity and migrated media storage from AWS S3 to Cloudflare R2. |
 | Jan 2023 – May 2024 | Senior Frontend Engineer, VectorVest (BairesDev) | Co-designed a web and mobile monorepo with React Native Web, Next.js and Solito. Established DDD documentation and ADRs and led frontend reviews. |
 | Sep 2020 – Jun 2022 | Lead Instructor, Node.js and React, Kenzie Academy Brasil | Created the Node.js backend module and taught more than 200 developers across React and Node.js. |
+| Apr 2019 – Mar 2020 | Junior Frontend Developer, Unimble | First job in Cascavel, Brazil. Gabriel started with React Native and learned the fundamentals of React and JavaScript. |
+
+The Unimble dates and location come from Gabriel’s LinkedIn export. Gabriel supplied the junior title and described what he learned. The export stays outside the published project.
 
 Professional links from the résumé include [GitHub](https://github.com/araujooj), [LinkedIn](https://www.linkedin.com/in/araujooj) and [Niv](https://niv.md).
+
+## Company marks
+
+The [work index](../src/components/WorkIndex.astro) serves local copies of the marks from [the company assets folder](../src/assets/companies/). Niv uses Gabriel’s own brand symbol. The other sources are the public icons for [bundleIQ](https://www.bundleiq.com/apple-touch-icon.png), [Confi](https://confi.com.vc/favicon.png), [Sekr](https://devsekr-website.firebaseapp.com/assets/favicon.ico), [VectorVest](https://www.vectorvest.com/wp-content/uploads/2021/05/apple-touch-icon.png), [Kenzie Academy Brasil](https://github.com/Kenzie-Academy-Brasil) and [Unimble](https://new.unimble.com.br/favicon.ico).

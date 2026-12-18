@@ -1,10 +1,12 @@
 ---
 import '../styles/global.css';
+import { companyImages } from '../lib/stack/artwork';
 import ProjectLinks from '../components/ProjectLinks.astro';
 import DraftGrid from '../components/DraftGrid.astro';
 import GradientASCII from '../components/GradientASCII';
 import Symbols from '../components/Symbols.astro';
 import ReadingFace from '../components/ReadingFace.astro';
+import WorkIndex from '../components/WorkIndex.astro';
 import Trail from '../components/Trail';
 import { memorySnapshot } from '../lib/stack/memories';
 import ThemePicker from '../components/ThemePicker';
@@ -38,7 +40,7 @@ const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
   </script>
   <noscript><style is:inline>.themes, .tools, #trail { display: none !important }</style></noscript>
 </head>
-<body>
+<body id="summary">
 <Symbols />
 <div class="loading" role="status">
   <svg viewBox="0 0 160 82" aria-hidden="true">
@@ -53,7 +55,6 @@ const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
   <span class="meta">Loading memories</span>
 </div>
 <DraftGrid />
-<GradientASCII client:idle />
 <header>
   <a class="brand" aria-label="Profile" href="/"><svg aria-hidden="true" viewBox="0 0 46 38"><use href="#layers"/></svg></a>
   <ProjectLinks />
@@ -61,6 +62,9 @@ const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
   <button id="close-stack" aria-controls="overview" hidden class="icon-btn" aria-label="Close stack"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
 </header>
 <main>
+ <div class="landing">
+ <GradientASCII client:idle />
+ <div class="reader">
   <div class="deck">
    <div class:list={["stage", { note: !home }]} data-study={memory.art}>
     <canvas aria-hidden="true"></canvas>
@@ -73,7 +77,7 @@ const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
       </div>
       <div class="middle">
         <figure aria-hidden="true">
-          <div class="graphic"></div>
+          <div class="graphic" set:html={companyImages(memory.company)}></div>
           <span class="brackets" aria-hidden="true"></span>
         </figure>
         <div id="content"><ReadingFace memory={memory} /></div>
@@ -111,11 +115,25 @@ const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
       <button class="icon-btn" aria-label="Next card"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </section>
+ </div>
+ <footer class="meta">
+   <span>Memex &nbsp; / &nbsp; Personal archive</span>
+   <span class="scale"></span>
+   <a class="work-jump" href="#work">
+     Work Index
+     <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+   </a>
+   <span class="scale"></span>
+   <span>{city}</span>
+ </footer>
+ </div>
+ <div id="profile-page" hidden={!home}>
+   <WorkIndex />
+ </div>
 </main>
-<footer class="meta"><span>Memex &nbsp; / &nbsp; Personal archive</span><span class="scale"></span><span>{city}</span></footer>
 {memories.map(note => (
   <template data-id={note.id} data-url={note.url} data-name={note.name} data-code={note.code}
-    data-title={note.title} data-art={note.art} data-summary={note.intro.split(/(?<=\.)\s+/)[0]}>
+    data-title={note.title} data-art={note.art} data-logo={note.company?.logo} data-drawing={note.company?.drawing} data-summary={note.intro.split(/(?<=\.)\s+/)[0]}>
     <ReadingFace memory={note} />
   </template>
 ))}

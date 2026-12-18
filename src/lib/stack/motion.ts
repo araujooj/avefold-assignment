@@ -5,14 +5,17 @@ const ease = 'cubic-bezier(.18,.76,.24,1)';
 
 export function preload(renderer?: Promise<unknown>) {
   const loader = $('.loading');
-  const image = new Image();
-  const src = getComputedStyle(document.documentElement)
-    .getPropertyValue(stage.dataset.study === 'head' ? '--portrait' : '--art')
-    .trim();
-  image.src = src.slice(4, -1).replace(/^["']|["']$/g, '');
+  const images = [...stage.querySelectorAll<HTMLImageElement>('.graphic img')];
+  if (!images.length) {
+    const image = new Image();
+    const name = stage.dataset.study === 'head' ? '--portrait' : '--weave';
+    const src = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    image.src = src.slice(4, -1).replace(/^["']|["']$/g, '');
+    images.push(image);
+  }
   const assets: Array<Promise<unknown> | undefined> = [
     renderer,
-    image.decode(),
+    ...images.map((image) => image.decode()),
     document.fonts.ready,
     ...Array.from(document.fonts, (f) => f.load()),
   ];
@@ -100,11 +103,13 @@ export function ink() {
   if (reduce.matches) return;
   const graphic = $('.graphic', stage);
   graphic.querySelectorAll('.ink-line').forEach((el) => el.remove());
+  const layers = graphic.querySelectorAll('img');
   // Print thin horizontal bands out of register, then settle them in sequence.
   for (let n = 0; n < 23; n++) {
     const band = document.createElement('span');
     band.className = 'ink-line';
     band.style.clipPath = `inset(${(n * 100) / 23}% 0 ${((22 - n) * 100) / 23}% 0)`;
+    for (const layer of layers) band.append(layer.cloneNode());
     graphic.append(band);
     const drift = (n % 2 ? -1 : 1) * (8 + ((n * 17) % 38));
     const motion = band.animate(

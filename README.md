@@ -27,7 +27,8 @@ The TypeScript study builders regenerate the two standalone HTML files. Playwrig
 ## Edit the portfolio
 
 - Edit [content/index.md](content/index.md) to change the profile. The first paragraph holds the role and city. The second is the short bio. Add three or more skill links with compact labels and Markdown titles for the full names. On mobile, swipe the row in either direction to loop through them.
-- Add memories as Markdown files in [content](content/) with one heading and an introductory paragraph. Assign a stable card code, label and illustration in [memories.ts](src/lib/memories.ts). Only trusted project content belongs here. The build checks local Markdown links.
+- Add memories as Markdown files in [content](content/) with one heading and an introductory paragraph. Assign a stable card code, label and illustration in [catalog.ts](src/lib/catalog.ts). Only trusted project content belongs here. The build checks local Markdown links.
+- For a company, link the memory from the work table in [content/index.md](content/index.md). Use the memory filename without the extension as the key in [figures.ts](src/lib/figures.ts) and the filename for its [logo](src/assets/companies/). The index, card and stack share these assets.
 - Change the palette in [tokens.css](src/styles/tokens.css). The page, board and physical study share these values. [DESIGN.md](DESIGN.md) explains their use.
 - See the [project journal](docs/README.md) for discovery notes and decisions, including [the Astro architecture](docs/decisions/0006-astro-and-base-ui.md) and [the Blender workflow](docs/design/card/README.md).
 

@@ -1,0 +1,9 @@
+---
+import { companyImages, type CompanyArt } from '../lib/stack/artwork';
+interface Props { id: string; number: string; company: CompanyArt }
+const { id, number, company } = Astro.props;
+---
+<div class="work-print" data-study={id} aria-hidden="true">
+  <span class="meta">Fig. {number}</span>
+  <Fragment set:html={companyImages(company)} />
+</div>

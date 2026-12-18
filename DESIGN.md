@@ -74,13 +74,23 @@ The dark images use separate SVG filters. Study 01 maps the density of the blue 
 
 At the top of the page, a [32px grid](src/components/DraftGrid.astro) with registration marks every 128px fades into the paper behind the card. It uses the theme accent and scrolls away with the header.
 
+### Profile work index
+
+The card summarizes the profile. The [work index](src/components/WorkIndex.astro) below it pairs each role with a numbered line drawing, dates and one outcome. On desktop the company list stays on the left. On smaller screens a horizontal strip follows the active role. A ring marks the current entry in both themes. The drawings gain contrast as they enter the viewport and appear immediately with reduced motion.
+
+Center the [company mark](src/assets/companies/) over the drawing. Fade the lines behind the logo and keep its colors at full strength. Niv uses a black symbol on paper and a white symbol on navy. The heading identifies each company, so the illustration and logo stay out of the accessibility tree.
+
+Repeat that pairing on both sides of the company card. Crop the drawing to a square beside the text on desktop and in the stack. On phones, show the full drawing in a wide strip above the title. Keep the logo centered at either aspect ratio.
+
+Keep **Back to card** visible while reading. Following a story link opens a memory. Scrolling and jumping between companies leave the memory trail unchanged. See [the profile session](docs/discovery/02-profile.md).
+
 ### Project and contact links
 
 Keep [GitHub and email](src/components/ProjectLinks.astro) available on every memory. The round email button stays fixed in the lower-right corner. On narrow screens the footer leaves space for it beside the location. Use cobalt on paper and lime on navy. Hover or keyboard focus reveals “Contact now” to the left of the envelope. A single tap opens the visitor’s email app.
 
 ### Gradient ASCII
 
-The [React Bits horizon](https://reactbits.dev/backgrounds/gradient-ascii) uses the same Plex face as the card metadata. In light mode, cobalt glyphs fade into the paper. Dark mode uses blue light with lime at the edges. The field sits at the bottom of the document and scrolls into view with the footer. It fades behind the footer and dims while the stack is open. The renderer caps its resolution at 1.8 million pixels and its animation at about 30 fps. Reduced motion keeps the field still. A printed dot grid covers first paint and browsers without WebGL.
+The [React Bits horizon](https://reactbits.dev/backgrounds/gradient-ascii) uses the same Plex face as the card metadata. In light mode, cobalt glyphs fade into the paper. Dark mode uses blue light with lime at the edges. The field ends at the landing footer, where **Work Index** leads into the timeline. It scrolls away with the card and dims while the stack is open. The renderer caps its resolution at 1.8 million pixels and its animation at about 30 fps. Reduced motion keeps the field still. A printed dot grid covers first paint and browsers without WebGL.
 
 ### Mobile profile
 

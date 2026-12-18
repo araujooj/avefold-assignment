@@ -95,13 +95,13 @@ export function mountPlate(stage: HTMLElement) {
     draw();
   }
   function reverse(card: Sheet) {
-    if (!prints.has(card.art)) {
+    if (!prints.has(card.id)) {
       const map = new CanvasTexture(print(card, dark, h > w));
       map.colorSpace = SRGBColorSpace;
       map.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
-      prints.set(card.art, new MeshBasicMaterial({ map }));
+      prints.set(card.id, new MeshBasicMaterial({ map }));
     }
-    return prints.get(card.art)!;
+    return prints.get(card.id)!;
   }
   function makeSheet(card: Sheet) {
     const pivot = new Group(),

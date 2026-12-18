@@ -1,3 +1,4 @@
+import type { CompanyArt } from './artwork.ts';
 import type { mountPlate } from './renderer.ts';
 import type { createOverview } from './overview.ts';
 
@@ -6,6 +7,7 @@ export interface Sheet {
   code: string;
   name: string;
   art: string;
+  company?: CompanyArt;
 }
 
 export interface Preview extends Sheet {

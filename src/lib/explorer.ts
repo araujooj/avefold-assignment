@@ -1,6 +1,8 @@
+import { companyImages } from './stack/artwork.ts';
 import { mountSkillRail } from './skill-rail.ts';
 import { getMemories, restoreMemories, returnToStart, visitMemory } from './stack/memories.ts';
-import { changeSheet, preload } from './stack/motion.ts';
+import { changeSheet, preload, reduce } from './stack/motion.ts';
+import { mountWorkIndex } from './work-index.ts';
 import { createOverview } from './stack/overview.ts';
 import { enableTilt } from './stack/tilt.ts';
 
@@ -16,11 +18,12 @@ interface Page extends Preview {
 const pages = new Map<string, Page>();
 const paths = new Map<string, string>();
 for (const template of document.querySelectorAll<HTMLTemplateElement>('template[data-id]')) {
-  const { id, url, art, name, title, code, summary } = template.dataset;
+  const { id, url, art, name, title, code, summary, logo, drawing } = template.dataset;
   if (!id || !url || !art || !name || !title || !code || !summary) {
     throw new Error('Incomplete memory template');
   }
-  pages.set(id, { id, url, art, name, title, code, summary, content: template.content });
+  const company = logo && drawing ? { logo, drawing } : undefined;
+  pages.set(id, { id, url, art, name, title, code, summary, company, content: template.content });
   paths.set(url, id);
 }
 
@@ -48,8 +51,10 @@ function render(focus = true) {
   const { current: id, depth, count, canGoBack } = getMemories();
   const { art, name, title, code } = sheet(id);
   const home = id === 'index';
+  $('#profile-page').hidden = !home;
   stage.classList.toggle('note', !home);
   stage.dataset.study = art;
+  $('.graphic', stage).innerHTML = companyImages(sheet(id).company);
   $('.deck').style.setProperty('--depth', String(depth));
   $('#spread .count').textContent = count;
   $('#record').textContent = 'MX–' + code + ' / ' + name;
@@ -83,12 +88,26 @@ document.addEventListener('click', (event) => {
     link.origin !== location.origin
   )
     return;
+  // Local jumps stay in this visit so Back still retraces one memory at a time.
+  if (link.hash && link.pathname === location.pathname) {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    const focus =
+      target === document.body ? $('#content h1') : (target.querySelector('h2') ?? target);
+    focus.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth' });
+    return;
+  }
   const id = paths.get(link.pathname);
   if (!id) return;
   event.preventDefault();
   if (overview.busy) overview.clear();
   if (link.id === 'home' && returnToStart()) return;
-  if (visitMemory(id, sheet(id).url)) changeSheet(render, true);
+  if (visitMemory(id, sheet(id).url)) {
+    if (link.closest('#work')) window.scrollTo(0, 0);
+    changeSheet(render, true);
+  }
 });
 
 window.addEventListener('popstate', () => {
@@ -101,6 +120,7 @@ $('#spread').onclick = () => spread(1);
 $('#back').onclick = () => history.back();
 enableTilt(stage, overview, () => plate, spread);
 render(false);
+mountWorkIndex();
 
 function light() {
   plate?.setLight(root.dataset.theme === 'dark');

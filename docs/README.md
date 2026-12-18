@@ -10,6 +10,7 @@ The first release is a responsive profile card for the AveFold assignment. It sh
 - [Design system](../DESIGN.md) records the materials, theme tokens, type and component behavior.
 - [Profile card](../content/index.md) starts the collection of linked Markdown drafts for the site.
 - [Discovery session 01](discovery/01-positioning.md) records Gabriel’s goals, the story behind Niv and the open design question.
+- [Discovery session 02](discovery/02-profile.md) covers the profile work index and the relationship between scrolling and the card stack.
 - [Memex concept study](design/memex.md) explores how a physical card could show the path a reader takes through the notes.
 - [Reel study](design/reel-study.md) compares the timing, light and surface details of Gabriel’s two video references.
 - [Profile and experience](profile.md) contains the résumé evidence behind the notes.
@@ -19,6 +20,7 @@ The first release is a responsive profile card for the AveFold assignment. It sh
 - [ADR 0004](decisions/0004-exploration-trail.md) defines what the visitor’s trail remembers and how to test it.
 - [ADR 0005](decisions/0005-stack-and-trail.md) explains how the trail and stack share one order while browser history preserves every visit.
 - [ADR 0006](decisions/0006-astro-and-base-ui.md) records the static routes, Base UI controls and shared Three.js scene.
+- [ADR 0007](decisions/0007-profile-scroll.md) explains how to return to a role without adding extra memory visits.
 
 ## First release
 
