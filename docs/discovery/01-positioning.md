@@ -90,3 +90,7 @@ The [physical study](../../card-study.html) uses the motion patterns described i
 ## 11. How should the stack move in the hand?
 
 Gabriel demonstrated rotating a real pack to inspect its edges, pulling a card free and slipping it back onto the front. Study 03 keeps the cards in one Three.js scene for that entire gesture. The sideways drag controls the turn directly. The point to review is whether the edge-on pause and the lift give a reader enough time to follow the chosen card through the shuffle.
+
+## 12. What changed after trying the stack?
+
+Gabriel found that a quick drag made the turn too fast to follow. Study 04 keeps the tilt under direct control and gives the turn a fixed duration. He also requested thicker cards and one sheet per memory. The chronological trail still records each visit. The profile now uses Gabriel’s own portrait in both lighting states.

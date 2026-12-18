@@ -78,12 +78,12 @@ Use 180 ms for control feedback. Reveal the circuit layer over about 450 ms. Kee
 
 The Astro site uses [Tailwind theme mappings](src/styles/global.css) and [card styles](src/styles/card.css). Its [theme picker](src/components/ThemePicker.tsx) and [memory trail](src/components/Trail.tsx) use Base UI.
 
-Edit [component styles](docs/design/board/system.css), [board layout](docs/design/board/board.css), [markup](docs/design/board/template.html) and [example interactions](docs/design/board/board.js). The browser artifact includes all five font families, their licenses and [the reference artwork](docs/design/board/assets/studies.webp).
+Edit [component styles](docs/design/board/system.css), [board layout](docs/design/board/board.css), [markup](docs/design/board/template.html) and [example interactions](docs/design/board/board.ts). The browser artifact includes all five font families, their licenses and [the reference artwork](docs/design/board/assets/studies.webp).
 
-Rebuild from the repository root with Node.js. No package installation or web server is required.
+Rebuild from the repository root with Node.js 24 after running `npm ci`.
 
 ```sh
-node docs/design/board/build.mjs
+node docs/design/board/build.ts
 ```
 
 Open `reference-board.html` directly. Check both themes, small screens, keyboard navigation and one copied color after changing a token.

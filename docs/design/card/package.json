@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "model": "blender --background --factory-startup --python-exit-code 1 --python plate.py",
-    "build": "node build.mjs"
+    "build": "node build.ts"
   },
   "dependencies": {
     "esbuild": "0.28.2",

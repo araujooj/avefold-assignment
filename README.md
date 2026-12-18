@@ -17,11 +17,12 @@ Open the local URL printed by Astro. The site needs no account, API key or Blend
 
 ```sh
 npm run check
+npm run build:studies
 npm run build
 npm test
 ```
 
-Playwright uses installed Google Chrome and serves the built site on port 4322. The tests cover static reading, internal and external links, 3D selection, repeated visits, theme persistence, keyboard focus, touch interaction and delayed or unavailable WebGL. Use `npm run preview` for a manual review. A static host can serve `dist/` at the domain root.
+The TypeScript study builders regenerate the two standalone HTML files. Playwright uses installed Google Chrome and serves the built site on port 4322. The tests cover static reading, internal and external links, 3D selection, repeated visits, theme persistence, keyboard focus, touch interaction and delayed or unavailable WebGL. Use `npm run preview` for a manual review. A static host can serve `dist/` at the domain root.
 
 ## Edit the portfolio
 

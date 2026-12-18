@@ -1,21 +1,21 @@
-# Physical card study 03
+# Physical card study 04
 
 Open [card-study.html](../../../card-study.html) directly in a browser. Follow **Domain-driven design** and then **built Niv** to collect three memories.
 
-- Drag the illustration or top strip gently to tilt the card. Keep dragging horizontally to turn the pack in your hand. Pause near 230 CSS pixels on desktop or 155 on a phone to inspect the edges. Release past 100 pixels to finish the spread. **View stack** performs the same turn.
+- Drag the illustration or top strip gently to tilt the card. Drag more than 100 CSS pixels to either side and release. The pack turns and spreads in 960 ms, the same duration as **View stack**. Drag distance and speed only affect the initial tilt.
 - Hover over a sheet or use the left and right arrow keys to lift it. Swipe horizontally on a phone or use the preview arrows. Click a sheet or choose **Bring to front**. Escape returns to the card you were reading. Home and End select the oldest sheet and the front sheet. Enter confirms the selection.
 - **Memory trail** retraces an earlier visit. **View stack** reorders existing sheets. The two counts can differ after a promotion, as described in [ADR 0005](../../decisions/0005-stack-and-trail.md).
 
-This is a standalone prototype. It uses the anonymous study portrait and the existing Markdown drafts. The height adapts to each note while the width and controls stay consistent. At phone widths the portrait sits above the name and the notes use the full reading width.
+This is a standalone prototype. It uses a cobalt halftone portrait generated from Gabriel’s photos. The same print appears on both sides of the profile card. Dark mode remaps the ink to blue light and overlays the circuit paths. A smaller WebP reduces moiré on low-density mobile screens. The height adapts to each note while the width and controls stay consistent. At phone widths the portrait sits above the name and the notes use the full reading width.
 
 ## How it works
 
 - [plate.py](plate.py) builds a beveled blank in Blender with one chamfered corner. It exports indexed triangles to [plate.json](plate.json).
-- [renderer.js](../../../src/lib/stack/renderer.js) keeps one Three.js group for every occurrence in the stack. Each holds the paper, conductive film and backing. A perspective camera projects the front group to the screen. The HTML text and links follow its world matrix with the vertical coordinate flipped for CSS.
-- [print.js](../../../src/lib/stack/print.js) draws the reverse of each memory on a canvas. Repeated visits share the same texture. Theme changes and changes between portrait and landscape invalidate the cache.
-- [interaction.js](interaction.js) connects the drag, links, visit history and card order. [overview.js](../../../src/lib/stack/overview.js) drives the turn, selection and return in the existing scene. Three.js raycasting identifies the sheet under the pointer. Keyboard controls use the same ordering. Reduced motion skips the movement. Without WebGL, a list of buttons replaces the spread.
-- [motion.js](../../../src/lib/stack/motion.js) coordinates the slide, ink bands, contour parallax and loading indicator. The loader waits for the embedded image, fonts and initial render. It stays hidden on fast loads and releases after 3.5 seconds even if an asset stalls.
-- [build.mjs](build.mjs) reads the curated [content](../../../content/index.md) at build time and packages the notes, local assets, license notices and scripts into one HTML file. Only repository-authored Markdown belongs in this build.
+- [renderer.ts](../../../src/lib/stack/renderer.ts) keeps one Three.js group per distinct memory. The paper, conductive film and backing together span 24 scene units before scaling. A perspective camera projects the front group to the screen. The HTML text and links follow its world matrix with the vertical coordinate flipped for CSS.
+- [print.ts](../../../src/lib/stack/print.ts) draws the reverse of each memory on a canvas. Repeated visits share the same texture. Theme changes and changes between portrait and landscape invalidate the cache.
+- [interaction.ts](interaction.ts) connects the drag, links, visit history and card order. [overview.ts](../../../src/lib/stack/overview.ts) drives the turn, selection and return in the existing scene. Three.js raycasting identifies the sheet under the pointer. Keyboard controls use the same ordering. Reduced motion skips the movement. Without WebGL, a list of buttons replaces the spread.
+- [motion.ts](../../../src/lib/stack/motion.ts) coordinates the slide, ink bands, contour parallax and loading indicator. The loader waits for the embedded image, fonts and initial render. It stays hidden on fast loads and releases after 3.5 seconds even if an asset stalls.
+- [build.ts](build.ts) reads the curated [content](../../../content/index.md) at build time and packages the notes, local assets, license notices and scripts into one HTML file. Only repository-authored Markdown belongs in this build.
 
 ## Rebuild
 
@@ -27,7 +27,7 @@ Check the light and dark surfaces on desktop and phone. Follow Profile → Vecto
 
 Early testing caught a canvas extending 16 pixels beyond the mobile viewport and stepped corners from the initial bevel. Clipping the canvas at the page boundary and specifying a circular bevel profile resolved those issues.
 
-For a shuffle check, open the stack after Profile → VectorVest → Connected writing → Niv → VectorVest. Select the first VectorVest. Verify that the deck contains five sheets, the trail contains six visits, and Back restores the original order. Repeat with a leftward drag, with reduced motion and with WebGL disabled.
+For a shuffle check, open the stack after Profile → VectorVest → Connected writing → Niv → VectorVest. Verify that the deck has four sheets and the trail has five visits. Select Niv. The deck still contains four sheets, the trail contains six visits, and Back restores VectorVest at the front. Repeat with a leftward drag, with reduced motion and with WebGL disabled.
 
 ## Motion references
 

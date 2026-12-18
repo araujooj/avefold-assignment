@@ -1,5 +1,6 @@
 :root{
   --desk:#e8e8e1;--grid:#6e745028;--edge:#001078;--cast:#3a402b38;--surface:#faf8ef;
+  --portrait:url(../assets/gabriel.webp);
   --art:url(../../docs/design/board/assets/studies.webp);--perspective:1450px;
 }
 :root[data-theme=dark]{
@@ -21,9 +22,9 @@ main{flex:1;display:flex;justify-content:center;align-items:center;flex-directio
 .stage{position:relative;touch-action:pan-y;cursor:grab;isolation:isolate}
 .stage.dragging{cursor:grabbing}
 canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:-1}
-.stage::before{content:'';position:absolute;inset:6px 0 -6px;background:var(--edge);border-radius:16px;
+.stage::before{content:'';position:absolute;inset:11px 0 -11px;background:var(--edge);border-radius:16px;
   transform:var(--pose);box-shadow:0 3px 5px #0003,0 15px 36px var(--cast),0 43px 65px -20px var(--cast);z-index:-2}
-.stage.rendered::before{background:transparent;inset:10px 6px -4px}
+.stage.rendered::before{background:transparent;inset:14px 6px -9px}
 article{position:relative;transform:var(--pose);padding:0 4%;border-radius:14px;overflow:hidden;
   background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule)}
 .rendered article{background:transparent;box-shadow:none}
@@ -43,6 +44,9 @@ figure{position:relative;margin:0;aspect-ratio:1}
   background-repeat:no-repeat;background-size:10px 1px,1px 10px}
 .wires{position:absolute;width:100%;inset:auto 0 0;color:#b4f3ff;opacity:0;transition:opacity .4s;filter:drop-shadow(0 1px 1px #021139) drop-shadow(0 0 3px #1461ff)}
 [data-theme=dark] .wires{opacity:1}
+[data-study=head] .graphic::before,[data-study=head] .ink-line{
+  background:var(--portrait) center/cover no-repeat;
+}
 [data-theme=dark] [data-study=head] .graphic::before{filter:url(#blueprint)}
 [data-study=paper]{--x:100%}
 [data-theme=dark] [data-study=paper] .graphic::before{filter:url(#paper-scan)}
@@ -128,10 +132,10 @@ ol button[aria-current],ol button:hover{color:var(--accent)}
 #spread svg{color:var(--accent)}
 #spread:hover,.deck:has(.ready)+.tools #spread{border-color:var(--accent);background:var(--track)}
 .deck:has(.ready)+.tools .hint{color:var(--accent);font-weight:600}
-.deck{margin-bottom:calc(var(--depth,0)*5px)}
-.deck::before,.deck::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:15px;pointer-events:none;background:var(--surface);border:1px solid var(--rule);box-shadow:0 3px var(--edge),0 10px 30px var(--cast);opacity:0}
-.deck:not(:has(.rendered))::before{transform:translateY(12px) scale(.98);opacity:var(--depth)}
-.deck:not(:has(.rendered))::after{transform:translateY(23px) scale(.96);opacity:calc(var(--depth) - 1);z-index:-2}
+.deck{margin-bottom:calc(var(--depth,0)*9px)}
+.deck::before,.deck::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:15px;pointer-events:none;background:var(--surface);border:1px solid var(--rule);box-shadow:0 7px var(--edge),0 10px 30px var(--cast);opacity:0}
+.deck:not(:has(.rendered))::before{transform:translateY(18px) scale(.98);opacity:var(--depth)}
+.deck:not(:has(.rendered))::after{transform:translateY(34px) scale(.96);opacity:calc(var(--depth) - 1);z-index:-2}
 .echo{position:absolute;inset:0;pointer-events:none;background:var(--surface);box-shadow:0 5px 0 var(--edge),0 15px 42px var(--cast)}
 .echo .bottom{visibility:hidden}
 .echo .middle>div{min-width:0}
@@ -183,3 +187,7 @@ html:has(dialog[open]){overflow:hidden}
   background:radial-gradient(circle,var(--grid) 1px,transparent 1px) center/12px 12px, var(--weave) center/contain no-repeat;
 }
 [data-theme=dark] [data-study=weave] .graphic::before{filter:brightness(2.3) saturate(.76)}
+/* Reduce the halftone before it reaches small displays to avoid moiré. */
+@media(max-width:760px) and (max-resolution:1.5dppx){
+  :root{--portrait:url(../assets/gabriel-small.webp)}
+}
