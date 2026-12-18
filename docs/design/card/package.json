@@ -1,0 +1,14 @@
+{
+  "name": "memex-card-study",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "model": "blender --background --factory-startup --python-exit-code 1 --python plate.py",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "marked": "18.4.2",
+    "three": "0.187.0"
+  }
+}

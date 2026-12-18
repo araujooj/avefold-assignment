@@ -75,4 +75,18 @@ The [reel study](../design/reel-study.md) separates observed frames from suggest
 
 Gabriel chose two states of the same physical object. The light theme shows a printed archival surface. Switching to dark reveals the internal circuitry beneath it. Keep the geometry, alignment and controls in place as the surface changes.
 
-The [interactive reference board](../../reference-board.html) and [design system](../../DESIGN.md) are the first reviewable draft. The immediate scope is visual references, tokens and simple component examples. The physical card, its handling and navigation logic follow in a separate phase.
+The [interactive reference board](../../reference-board.html) and [design system](../../DESIGN.md) document the palette and components.
+
+## 09. Which type pairing fits the instrument?
+
+Gabriel chose Chakra Petch with Geist. The card uses the first for titles and the second for prose and controls. IBM Plex Mono remains on technical labels.
+
+## 10. What should it feel like to open a memory?
+
+Gabriel chose the hybrid movement. A new sheet slides in while its illustration settles in horizontal bands like electronic ink. Earlier sheets stay beneath it. A sideways drag or **View stack** turns the instrument over to reveal a spread of individual memories. Hovering or focusing a memory raises it for inspection. Selecting a card brings it forward in a single return movement.
+
+The [physical study](../../card-study.html) uses the motion patterns described in [the card study notes](../design/card/README.md). [ADR 0005](../decisions/0005-stack-and-trail.md) describes how selecting an older card differs from retracing a visit.
+
+## 11. How should the stack move in the hand?
+
+Gabriel demonstrated rotating a real pack to inspect its edges, pulling a card free and slipping it back onto the front. Study 03 keeps the cards in one Three.js scene for that entire gesture. The sideways drag controls the turn directly. The point to review is whether the edge-on pause and the lift give a reader enough time to follow the chosen card through the shuffle.

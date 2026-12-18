@@ -71,6 +71,29 @@ async function copyColor(value,element){
   noticeTimer=setTimeout(()=>{$('#notice').textContent=''},2100);
 }
 const root=document.documentElement;
+const typePicker=$('#type');
+const typeStorage='memex-board-preview-type';
+const typeSamples=Array.from(typePicker.options,option=>{
+  const button=document.createElement('button');
+  button.dataset.type=option.value;
+  button.innerHTML='<span class="row">'+option.text+'</span><strong aria-hidden="true">Memex</strong>';
+  button.onclick=()=>setType(option.value);
+  $('.type-studies').append(button);
+  return button;
+});
+function setType(value){
+  const index=typeSamples.findIndex(button=>button.dataset.type===value);
+  typePicker.selectedIndex=Math.max(index,0);
+  root.dataset.type=typePicker.value;
+  typeSamples.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.type===typePicker.value)));
+  $('#family').textContent=typePicker.selectedOptions[0].text+(typePicker.value==='chakra'?' / Geist':'');
+  try{localStorage.setItem(typeStorage,typePicker.value)}catch{}
+}
+typePicker.onchange=()=>setType(typePicker.value);
+let initialType='chakra';
+try{initialType=localStorage.getItem(typeStorage)||initialType}catch{}
+setType(initialType);
+
 function setTheme(theme){
   root.dataset.theme=theme;
   const dark=theme==='dark';

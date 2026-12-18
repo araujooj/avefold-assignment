@@ -1,12 +1,12 @@
 # Memex visual system
 
-Version 0.1 · [Open the interactive reference board](reference-board.html) · [Discovery record](docs/discovery/01-positioning.md)
+Version 0.2 · [Open the interactive reference board](reference-board.html) · [Discovery record](docs/discovery/01-positioning.md)
 
 ## The same object under two kinds of light
 
 The Memex is a pocket-sized instrument for following connections between memories. In daylight the reader sees printed ink, cut paper and registration marks. In darkness the same sheet reveals the electrical paths beneath the ink. Keep the silhouette, type scale, scroll position, controls and current trail step stable across the switch.
 
-The board establishes the visual language. The card model, camera, gestures, materials in Three.js and navigation history belong to later prototypes.
+The board establishes the visual language. The [physical card study](card-study.html) tests it on a layered Blender mesh in Three.js.
 
 ## Visual references
 
@@ -26,22 +26,33 @@ The source of truth is [system.css](docs/design/board/system.css). Set `data-the
 | CSS property | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `--paper` | `#F6F5EF` | `#080F22` | Main surface |
-| `--sheet` | `#FFFEF9` | `#101C37` | Labels over images and selected theme |
-| `--ink` | `#171919` | `#F0F5FF` | Headings, reading text and icons |
-| `--secondary` | `#575951` | `#AEBFDA` | Supporting text and metadata |
+| `--sheet` | `#FFFEF9` | `#0D1932` | Labels over images and selected theme |
+| `--ink` | `#171919` | `#F5F8FF` | Headings, reading text and icons |
+| `--secondary` | `#575951` | `#C2CFE6` | Supporting text and metadata |
 | `--accent` | `#183DE1` | `#94B6FF` | Active section, link emphasis and focus |
 | `--action` | `#183DE1` | `#E3FC54` | Primary actions and current trail step |
 | `--on-action` | `#FFFFFF` | `#0A142A` | Text and icons on a filled action |
 | `--trace` | `#97B4FB` | `#578CFF` | Decorative optical highlights |
-| `--rule` | `#C6C7BF` | `#354765` | Hairlines and separators |
+| `--rule` | `#C6C7BF` | `#495E80` | Hairlines and separators |
 | `--track` | `#E6E6DF` | `#1B2B4A` | Switch recess and secondary hover |
 | `--signal` | `#E3FC54` | `#E3FC54` | Selection highlight with dark ink |
 
 Use only the reading colors for text on paper. Reserve saturated lime for a small area. Each memory may change its illustration, but its controls retain their assigned colors.
 
+The dark images use separate SVG filters. Study 01 maps the density of the blue halftone to a darker scan with bright facial highlights. Study 02 maps paper luminance to deep blues so the cut edges and pale traces remain distinct. A fine outline separates study labels and controls from both bright and dark image areas.
+
 ## Typography and spacing
 
-- **Geist** carries the name, headings, action labels and paragraphs. Use weight 540 with tight tracking for display type, 400 for reading text, and 550 for buttons. Set body text at 16 px with 1.5–1.65 line height. Aim for 44 characters per line inside a note.
+**Chakra Petch 600** sets the name and headings. **Geist** carries the reading text and controls. **IBM Plex Mono** labels the instrument. The **Aa** menu on the reference board still offers alternatives for comparison. Its preview preference is independent of the card.
+
+| Study | Display weight | Reading face | Design intent |
+| --- | --- | --- | --- |
+| Geist | 540 | Geist | Baseline with compact, neutral headings |
+| Space Grotesk | 570 | Space Grotesk | Geometric lettering with distinctive details for a research instrument |
+| Chakra Petch | 600 | Geist | Clipped corners echo printed circuitry and early digital hardware |
+| Source Serif 4 | 520 | Source Serif 4 | An editorial voice for archival notes and long-form reading |
+
+- **Geist** stays on the wordmark and interface controls during comparisons. Set body text at 16 px with 1.5–1.65 line height. Aim for 44 characters per line inside a note.
 - **IBM Plex Mono** at weight 500 identifies study numbers, dates and technical labels. Use uppercase sparingly at 11–12 px with extra tracking. Keep sentences in mixed case.
 - Work in multiples of 4 px. Use 8 px between related controls, 12 px between images, 16 px around labels and 24–32 px inside larger specimens. Corners are nearly square, with a 3 px radius for most controls.
 - The board uses a three-column gallery above 800 px and a two-by-two gallery below it. The specimen grid becomes one column on small screens. The finished card will need its own layout tests.
@@ -65,7 +76,7 @@ Use 180 ms for control feedback. Reveal the circuit layer over about 450 ms. Kee
 
 ## Working files
 
-Edit [component styles](docs/design/board/system.css), [board layout](docs/design/board/board.css), [markup](docs/design/board/template.html) and [example interactions](docs/design/board/board.js). The browser artifact includes both fonts, their licenses and [the reference artwork](docs/design/board/assets/studies.webp).
+Edit [component styles](docs/design/board/system.css), [board layout](docs/design/board/board.css), [markup](docs/design/board/template.html) and [example interactions](docs/design/board/board.js). The browser artifact includes all five font families, their licenses and [the reference artwork](docs/design/board/assets/studies.webp).
 
 Rebuild from the repository root with Node.js. No package installation or web server is required.
 

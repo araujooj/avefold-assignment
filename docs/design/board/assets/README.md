@@ -2,7 +2,7 @@
 
 [studies.webp](studies.webp) is original artwork generated with the built-in OpenAI image generation tool. The board uses CSS to display its four quadrants. The original output was converted to WebP at quality 94 for offline distribution.
 
-The local Latin fonts come from Fontsource. [Geist](geist.LICENSE) and [IBM Plex Mono](plex.LICENSE) include their original licenses.
+The local Latin fonts come from Fontsource. Each includes its original license. [Geist](geist.LICENSE), [Space Grotesk](space-grotesk.LICENSE) and [Source Serif 4](source-serif-4.LICENSE) use variable weights. [Chakra Petch](chakra-petch.LICENSE) uses 600 and [IBM Plex Mono](plex.LICENSE) uses 500.
 
 ## Generation prompt
 
