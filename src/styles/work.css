@@ -4,8 +4,9 @@ main,.landing{display:flex;flex:1;flex-direction:column}
 .work-jump{
   display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;
   font-size:clamp(14px,1.2vw,16px);letter-spacing:.065em;white-space:nowrap;
-  color:var(--accent);text-decoration:none
+  color:var(--signal);text-decoration:none;padding-inline:12px;border-radius:var(--radius)
 }
+[data-theme=light] .work-jump{background:#0A142A}
 .landing:has(+ #profile-page[hidden]) :is(.work-jump,.work-jump + .scale),
 [data-browse] :is(.work-jump,.work-jump + .scale){display:none}
 .landing:has(+ #profile-page:not([hidden])) footer{padding-block:12px}
@@ -17,10 +18,10 @@ main,.landing{display:flex;flex:1;flex-direction:column}
 .landing:has(+ #profile-page:not([hidden])) .gradient-ascii-container{
   mask-image:linear-gradient(transparent,#000 48%,#000 calc(100% - 165px),transparent calc(100% - 68px))
 }
-.work-jump svg.icon{width:22px;height:26px;stroke-width:2.4;color:var(--action)}
+.work-jump svg.icon{width:22px;height:26px;stroke-width:2.4}
 .work-jump path:first-child{opacity:.3}
 .work-jump path:nth-child(2){opacity:.65}
-.work-jump:is(:hover,:focus-visible){color:var(--ink)}
+.work-jump:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:.2em}
 @media(prefers-reduced-motion:no-preference){
   .work-jump svg{animation:point-down 2.6s ease-in-out infinite}
   .work-jump path{animation:light-step 2.6s ease-in-out infinite}
