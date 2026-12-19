@@ -6,6 +6,7 @@ import DraftGrid from '../components/DraftGrid.astro';
 import GradientASCII from '../components/GradientASCII';
 import Symbols from '../components/Symbols.astro';
 import ReadingFace from '../components/ReadingFace.astro';
+import ScrollCue from '../components/ScrollCue.astro';
 import WorkIndex from '../components/WorkIndex.astro';
 import Trail from '../components/Trail';
 import { memorySnapshot } from '../lib/stack/memories';
@@ -120,8 +121,9 @@ const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
    <span>Memex &nbsp; / &nbsp; Personal archive</span>
    <span class="scale"></span>
    <a class="work-jump" href="#work">
-     Work Index
-     <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+     <ScrollCue />
+     <strong>Work Index</strong>
+     <ScrollCue />
    </a>
    <span class="scale"></span>
    <span>{city}</span>

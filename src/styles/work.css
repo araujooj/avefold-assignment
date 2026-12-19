@@ -13,11 +13,28 @@ main,.landing{display:flex;flex:1;flex-direction:column}
   .landing footer span:first-child,.landing footer span:last-child{width:205px}
   .landing footer span:last-child{text-align:right}
 }
-.work-jump svg.icon{width:1.55em;height:1.55em;transform:rotate(90deg)}
-.work-jump:hover{color:var(--ink)}
+/* Fade the horizon above the cue without moving the footer below the fold. */
+.landing:has(+ #profile-page:not([hidden])) .gradient-ascii-container{
+  mask-image:linear-gradient(transparent,#000 48%,#000 calc(100% - 165px),transparent calc(100% - 68px))
+}
+.work-jump svg.icon{width:22px;height:26px;stroke-width:2.4;color:var(--action)}
+.work-jump path:first-child{opacity:.3}
+.work-jump path:nth-child(2){opacity:.65}
+.work-jump:is(:hover,:focus-visible){color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){
-  .work-jump svg{animation:point-down 1.1s ease-in-out 1s 2}
-  @keyframes point-down{50%{translate:0 4px}}
+  .work-jump svg{animation:point-down 2.6s ease-in-out infinite}
+  .work-jump path{animation:light-step 2.6s ease-in-out infinite}
+  .work-jump path:nth-child(2){animation-delay:.14s}
+  .work-jump path:last-child{animation-delay:.28s}
+  @keyframes point-down{
+    0%,40%,100%{translate:0 0}
+    12%,30%{translate:0 6px}
+    22%{translate:0 -3px}
+  }
+  @keyframes light-step{
+    0%,20%,40%{opacity:.18}
+    10%,30%{opacity:1}
+  }
 }
 /* Collapse the long page while turning the stack so it can recenter on short screens. */
 [data-browse] #profile-page{display:none}
