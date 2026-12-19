@@ -244,7 +244,10 @@ test('the ASCII horizon ends at the Work Index link and scrolls away with the ca
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(field).toBeInViewport();
     await expect(grid).toBeInViewport();
-    await expect(page.locator('footer .work-jump')).toHaveText('Work Index');
+    await expect(page.locator('footer')).toHaveText('Work Index');
+    await expect(page.locator('footer .scale')).toHaveCount(2);
+    await expect(page.locator('footer .work-jump')).toHaveCSS('color', 'rgb(227, 252, 84)');
+    await expect(page.locator('footer')).toHaveCSS('background-color', 'rgb(10, 20, 42)');
     const background = (await field.boundingBox())!;
     const footer = (await page.locator('footer').boundingBox())!;
     expect(Math.abs(background.y + background.height - footer.y - footer.height)).toBeLessThan(1);

@@ -1,19 +1,19 @@
 /* Leave the card's first screen intact. The index starts below the scroll cue. */
 main,.landing{display:flex;flex:1;flex-direction:column}
 .landing{position:relative;min-height:calc(100svh - 106px)}
+.landing footer{
+  width:100%;padding:12px max(5%,50% - 740px);gap:12px;
+  background:#0A142A;--secondary:#94B6FF
+}
+.landing footer .scale{display:block;opacity:.6}
+.landing footer .scale:last-child{transform:scaleX(-1)}
+.landing:has(+ #profile-page[hidden]) footer,[data-browse] .landing footer{visibility:hidden}
 .work-jump{
   display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;
   font-size:clamp(14px,1.2vw,16px);letter-spacing:.065em;white-space:nowrap;
   color:var(--signal);text-decoration:none;padding-inline:12px;border-radius:var(--radius)
 }
-[data-theme=light] .work-jump{background:#0A142A}
-.landing:has(+ #profile-page[hidden]) :is(.work-jump,.work-jump + .scale),
-[data-browse] :is(.work-jump,.work-jump + .scale){display:none}
-.landing:has(+ #profile-page:not([hidden])) footer{padding-block:12px}
-@media(min-width:761px){
-  .landing footer span:first-child,.landing footer span:last-child{width:205px}
-  .landing footer span:last-child{text-align:right}
-}
+.work-jump:focus-visible{outline-color:var(--signal);outline-offset:-2px}
 /* Fade the horizon above the cue without moving the footer below the fold. */
 .landing:has(+ #profile-page:not([hidden])) .gradient-ascii-container{
   mask-image:linear-gradient(transparent,#000 48%,#000 calc(100% - 165px),transparent calc(100% - 68px))
@@ -120,22 +120,23 @@ main,.landing{display:flex;flex:1;flex-direction:column}
   .reader{padding:10px 0 0}
   .reader .middle{padding-block:20px}
   .reader .tools{margin-top:32px}
-  .landing:has(+ #profile-page:not([hidden])) footer{padding-block:2px;min-height:48px}
+  .landing footer{padding-block:2px;min-height:48px}
+}
+@media(max-width:1023px){
+  .landing footer{padding-inline:calc(5% + 54px)}
 }
 @media(max-width:760px){
   .landing{min-height:calc(100svh - 86px)}
-  .landing:has(+ #profile-page:not([hidden])) .reader{padding-bottom:0}
-  html:not([data-browse]) .landing:has(+ #profile-page:not([hidden])) footer{
-    padding:5px 12%;min-height:54px;font-size:11px;letter-spacing:.065em
-  }
-  html:not([data-browse]) .landing:has(+ #profile-page:not([hidden])) footer span:is(:first-child,:last-child){display:none}
-  .landing footer .scale{display:block}
+  .landing:has(+ #profile-page:not([hidden])) .reader{padding-bottom:8px}
+  .landing footer{padding-block:5px;min-height:54px;gap:5px}
+  .landing footer .scale{background:repeating-linear-gradient(90deg,var(--secondary) 0 1px,transparent 1px 6px)}
+  .work-jump{padding-inline:0;gap:7px}
 }
 @media(max-width:760px) and (max-height:840px){
   header{padding-block:12px}
   .landing{min-height:calc(100svh - 78px)}
   .reader{padding-top:10px}
-  .reader .middle{gap:16px;padding-top:16px}
+  .reader .middle{gap:14px;padding-top:16px}
   .reader .bio{margin-bottom:10px}
-  .reader .tools{margin-top:28px}
+  .reader .tools{margin-top:24px}
 }

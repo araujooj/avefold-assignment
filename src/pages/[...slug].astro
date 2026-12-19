@@ -118,15 +118,13 @@ const names = Object.fromEntries(memories.map(note => [note.id, note.name]));
   </section>
  </div>
  <footer class="meta">
-   <span>Memex &nbsp; / &nbsp; Personal archive</span>
-   <span class="scale"></span>
+   <span class="scale" aria-hidden="true"></span>
    <a class="work-jump" href="#work">
      <ScrollCue />
      <strong>Work Index</strong>
      <ScrollCue />
    </a>
-   <span class="scale"></span>
-   <span>{city}</span>
+   <span class="scale" aria-hidden="true"></span>
  </footer>
  </div>
  <div id="profile-page" hidden={!home}>
